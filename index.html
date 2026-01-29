@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <meta name="description" content="Professional portfolio showcasing projects, skills, and expertise in modern web development.">
+    <meta name="keywords" content="portfolio, web development, designer, fullstack developer">
+    <meta name="author" content="Siam Rana">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/img 1.JPG">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Typed.js for animated typing effect -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <!-- Theme preference detection -->
+    <script>
+        // Check for saved theme preference or default to dark
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const storedTheme = localStorage.getItem('theme');
+        
+        if (storedTheme === 'light' || (!storedTheme && !prefersDarkScheme.matches)) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
+</head>
+<body>
+    <!-- Navigation will be loaded here -->
+    <div id="navbar-container"></div>
+    
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h4 class="hero-subtitle">Hello, I'm</h4>
+                    <h1 class="hero-title">Siam Rana</h1>
+                    <div class="typed-container">
+                        <p>I'm a <span id="typed-text"></span></p>
+                    </div>
+                    <p class="hero-description">
+                        A personal space to showcase my journey in web development and creative UI design.
+                    </p>
+                    <div class="hero-social">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Github">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">About Me</h2>
+                    <p class="section-subtitle">Get to know me better</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-image">
+                        <div class="image-wrapper">
+                            <img src="assets/img 1.JPG" alt="Siam Rana">
+                        </div>
+                    </div>
+                    <div class="about-text">
+                        <h3 class="about-title">Who I am</h3>
+                        <p class="about-description">
+                            I’m a passionate digital creator and web development enthusiast, continuously learning and building modern web experiences. My interests include UI/UX design, frontend development, and exploring how different technologies work together to create meaningful digital products.
+                        </p>
+                        <p class="about-description">
+                            I enjoy experimenting with clean design, smooth interactions, and user-friendly interfaces while improving my coding skills. This portfolio represents my learning journey, projects, and growth as I work toward becoming a skilled software engineer and creating digital solutions that are both functional and visually engaging.
+                        </p>
+                        <div class="about-info">
+                            <div class="info-item">
+                                <span class="info-label">Name:</span>
+                                <span class="info-value">Siam Rana</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Email:</span>
+                                <span class="info-value">siamr8393@gmail.com</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Location:</span>
+                                <span class="info-value">Barishal,Bangladesh</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Availability:</span>
+                                <span class="info-value">Open to Opportunities</span>
+                            </div>
+                        </div>
+                        <a href="about.html" class="btn btn-primary">
+                            Read More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section skills-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">My Skills</h2>
+                    <p class="section-subtitle">Technical expertise and professional abilities</p>
+                </div>
+                <div class="skills-container">
+                    <div class="skills-cards">
+                        <h3 class="skills-subtitle">Technical Skills</h3>
+                        <div class="skills-grid">
+                            <div class="skill-card">
+                                <div class="skill-icon">
+                                    <i class="fab fa-js"></i>
+                                </div>
+                                <h4 class="skill-name">JavaScript</h4>
+                                <p class="skill-description">ES6+, React, Vue, Node.js</p>
+                            </div>
+                            <div class="skill-card">
+                                <div class="skill-icon">
+                                    <i class="fab fa-python"></i>
+                                </div>
+                                <h4 class="skill-name">Python</h4>
+                                <p class="skill-description">Django, Flask, Data Science</p>
+                            </div>
+                            <div class="skill-card">
+                                <div class="skill-icon">
+                                    <i class="fab fa-html5"></i>
+                                </div>
+                                <h4 class="skill-name">HTML/CSS</h4>
+                                <p class="skill-description">Responsive Design, CSS Grid, Flexbox</p>
+                            </div>
+                            <div class="skill-card">
+                                <div class="skill-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <h4 class="skill-name">Databases</h4>
+                                <p class="skill-description">PostgreSQL, MongoDB, Redis</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-progress">
+                        <h3 class="skills-subtitle">Skill Proficiency</h3>
+                        <div class="progress-bars">
+                            <div class="progress-item">
+                                <div class="progress-info">
+                                    <span class="progress-label">UI/UX Design</span>
+                                    <span class="progress-value">95%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 95%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-info">
+                                    <span class="progress-label">Frontend Development</span>
+                                    <span class="progress-value">90%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-info">
+                                    <span class="progress-label">Backend Development</span>
+                                    <span class="progress-value">85%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-info">
+                                    <span class="progress-label">Problem Solving</span>
+                                    <span class="progress-value">92%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 92%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section projects-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Projects</h2>
+                    <p class="section-subtitle">My recent work and case studies</p>
+                </div>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="https://picsum.photos/600/400?random=1" alt="E-commerce Platform">
+                            <div class="project-badge">Completed</div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">E-commerce</span>
+                            <h3 class="project-title">Modern E-commerce Platform</h3>
+                            <p class="project-description">
+                                A full-featured e-commerce solution with custom admin panel and payment integration.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">React</span>
+                                <span class="tag">Node.js</span>
+                                <span class="tag">MongoDB</span>
+                            </div>
+                            <a href="#" class="preview-btn">Preview →</a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="https://picsum.photos/600/400?random=2" alt="Data Dashboard">
+                            <div class="project-badge">In Progress</div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Dashboard</span>
+                            <h3 class="project-title">Business Analytics Dashboard</h3>
+                            <p class="project-description">
+                                Interactive data visualization dashboard with real-time metrics and reporting.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">Vue.js</span>
+                                <span class="tag">D3.js</span>
+                                <span class="tag">Python</span>
+                            </div>
+                            <a href="#" class="preview-btn">Preview →</a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="https://picsum.photos/600/400?random=3" alt="Mobile App">
+                            <div class="project-badge">Completed</div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Mobile App</span>
+                            <h3 class="project-title">Health & Fitness Tracker</h3>
+                            <p class="project-description">
+                                Cross-platform mobile app for tracking workouts and health metrics with AI recommendations.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">React Native</span>
+                                <span class="tag">Firebase</span>
+                                <span class="tag">HealthKit</span>
+                            </div>
+                            <a href="#" class="preview-btn">Preview →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-footer">
+                    <a href="projects.html" class="btn btn-primary">
+                        View All Projects <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section - Updated Cards -->
+        <section id="products" class="section products-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Digital Products</h2>
+                    <p class="section-subtitle">Tools, templates, and resources I've created</p>
+                </div>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://picsum.photos/600/400?random=4" alt="UI Component Library">
+                            <div class="product-badge">Hot</div>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">UI Library</span>
+                            <h3 class="product-title">Modern UI Component Library</h3>
+                            <p class="product-description">
+                                A comprehensive collection of reusable React components with full TypeScript support.
+                            </p>
+                            <div class="product-footer">
+                                <div class="product-price">$49.99</div>
+                                <a href="#" class="buy-btn">Buy Now →</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://picsum.photos/600/400?random=5" alt="Dashboard Template">
+                            <div class="product-badge">New</div>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">Template</span>
+                            <h3 class="product-title">Admin Dashboard Template</h3>
+                            <p class="product-description">
+                                Complete admin dashboard template with 50+ components and dark/light mode support.
+                            </p>
+                            <div class="product-footer">
+                                <div class="product-price">$39.99</div>
+                                <a href="#" class="buy-btn">Buy Now →</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://picsum.photos/600/400?random=6" alt="Icon Set">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">Icons</span>
+                            <h3 class="product-title">Premium Icon Collection</h3>
+                            <p class="product-description">
+                                1000+ handcrafted SVG icons in 5 different styles with customization options.
+                            </p>
+                            <div class="product-footer">
+                                <div class="product-price">$29.99</div>
+                                <a href="#" class="buy-btn">Buy Now →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-footer">
+                    <a href="products.html" class="btn btn-primary">
+                        View All Products <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="section blog-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Latest Articles</h2>
+                    <p class="section-subtitle">Insights, tutorials, and industry thoughts</p>
+                </div>
+                <div class="blog-grid">
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://picsum.photos/600/400?random=7" alt="Web Development Trends">
+                            <span class="blog-category">Web Development</span>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-meta">May 15, 2023 • 6 min read</span>
+                            <h3 class="blog-title">The Future of Web Development in 2023</h3>
+                            <p class="blog-excerpt">
+                                Exploring the latest trends, tools, and frameworks shaping the future of web development.
+                            </p>
+                            <a href="#" class="read-btn">Read Article →</a>
+                        </div>
+                    </article>
+                    
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://picsum.photos/600/400?random=8" alt="UI Design Principles">
+                            <span class="blog-category">UI/UX Design</span>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-meta">April 28, 2023 • 8 min read</span>
+                            <h3 class="blog-title">10 Essential UI Design Principles for 2023</h3>
+                            <p class="blog-excerpt">
+                                Fundamental design principles that every UI designer should master.
+                            </p>
+                            <a href="#" class="read-btn">Read Article →</a>
+                        </div>
+                    </article>
+                    
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://picsum.photos/600/400?random=9" alt="Performance Optimization">
+                            <span class="blog-category">Performance</span>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-meta">March 12, 2023 • 10 min read</span>
+                            <h3 class="blog-title">Advanced Web Performance Optimization</h3>
+                            <p class="blog-excerpt">
+                                Comprehensive guide to advanced techniques for improving website performance.
+                            </p>
+                            <a href="#" class="read-btn">Read Article →</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="section-footer">
+                    <a href="blog.html" class="btn btn-primary">
+                        View All Blog Posts <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Get In Touch</h2>
+                    <p class="section-subtitle">Let's discuss your next project</p>
+                </div>
+                <div class="contact-cards">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="contact-title">Email</h3>
+                        <p class="contact-info">siamr8393@gmail.com</p>
+                        <a href="mailto:siamr8393@gmail.com" class="contact-link">Send Message</a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3 class="contact-title">Phone</h3>
+                        <p class="contact-info">+880 17522-67450</p>
+                        <a href="tel:+880 17522-67450" class="contact-link">Call Now</a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 class="contact-title">Location</h3>
+                        <p class="contact-info">Barishal,Bangladesh</p>
+                        <a href="#" class="contact-link">View on Map</a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3 class="contact-title">Schedule</h3>
+                        <p class="contact-info">Available for meetings</p>
+                        <a href="#" class="contact-link">Book a Call</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quote Section -->
+        <section class="quote-section">
+            <div class="container">
+                <div class="quote-content">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <blockquote class="quote-text">
+                        Design is not just what it looks like and feels like. Design is how it works.
+                    </blockquote>
+                    <cite class="quote-author">- Steve Jobs</cite>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer-container"></div>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

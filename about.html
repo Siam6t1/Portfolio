@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Learn about Siam Rana - a passionate web developer from Bangladesh with expertise in creating beautiful, functional digital experiences.">
+    <meta name="keywords" content="about, Siam Rana, web developer, Bangladesh, portfolio, Barishal">
+    <meta name="author" content="Siam Rana">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <!-- Theme preference detection -->
+    <script>
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const storedTheme = localStorage.getItem('theme');
+        
+        if (storedTheme === 'light' || (!storedTheme && !prefersDarkScheme.matches)) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
+    
+    <!-- About Page Specific Styles -->
+    <style>
+        /* About Hero Section */
+        .about-hero {
+            padding: 12rem 0 6rem;
+            background: linear-gradient(135deg, rgba(2, 6, 23, 0.9) 0%, rgba(17, 24, 39, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1769&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            position: relative;
+        }
+        
+        [data-theme="light"] .about-hero {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1769&q=80');
+            color: var(--text-primary);
+        }
+        
+        .about-hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-text {
+            max-width: 600px;
+        }
+        
+        .about-hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .accent {
+            color: var(--primary-color);
+        }
+        
+        .about-hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        /* Updated Hero Stats */
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+        }
+        
+        [data-theme="light"] .hero-stats {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-heading);
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        
+        .hero-image-container {
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+        
+        .hero-image-container:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: var(--border-radius-lg);
+            transition: transform 0.5s ease;
+        }
+        
+        .hero-image-container:hover .hero-image {
+            transform: scale(1.05);
+        }
+        
+        .image-frame {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        
+        /* Personal Story Section */
+        .personal-story-section {
+            padding: 6rem 0;
+            background-color: var(--surface-color);
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .story-paragraph {
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.125rem;
+        }
+        
+        /* Updated Key Moment Card */
+        .key-moment {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px var(--shadow-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .key-moment::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--primary-color);
+        }
+        
+        .key-moment h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .key-moment h4 i {
+            font-size: 1rem;
+        }
+        
+        /* Updated Highlights Cards */
+        .story-highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .highlight-card {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .highlight-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+            border-color: var(--primary-color);
+        }
+        
+        .highlight-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(37, 99, 235, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .highlight-card:hover .highlight-icon {
+            transform: scale(1.1);
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .highlight-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .highlight-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* Hobbies & Interests Section - Updated Cards */
+        .hobbies-section {
+            padding: 6rem 0;
+        }
+        
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .hobby-card {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hobby-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+            border-color: var(--primary-color);
+        }
+        
+        .hobby-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: var(--primary-color);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .hobby-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .hobby-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .hobby-card:hover .hobby-icon {
+            transform: scale(1.1);
+        }
+        
+        .hobby-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .hobby-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .hobby-details {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-top: auto;
+        }
+        
+        /* Interactive Hobby Section */
+        .interactive-section {
+            margin-top: 4rem;
+            padding: 3rem;
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+        
+        .interactive-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+        
+        .hobby-selection {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        
+        .hobby-btn {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--surface-color);
+            border: 2px solid var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+        
+        .hobby-btn:hover,
+        .hobby-btn.active {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .hobby-detail-content {
+            background-color: var(--surface-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hobby-detail-content h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+        
+        .hobby-detail-content p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* About Quote Section */
+        .about-quote {
+            padding: 6rem 0;
+            background-color: var(--surface-color);
+        }
+        
+        .quote-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+        
+        .quote-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            opacity: 0.3;
+        }
+        
+        .about-quote-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-quote-text cite {
+            display: block;
+            font-size: 1rem;
+            font-style: normal;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+        
+        /* Values & Philosophy Section - Updated Cards */
+        .values-section {
+            padding: 6rem 0;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .value-card {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+            border-color: var(--primary-color);
+        }
+        
+        .value-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .value-card h3 i {
+            font-size: 1.25rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(37, 99, 235, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .value-card:hover h3 i {
+            background-color: var(--primary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .value-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        /* Call to Action */
+        .about-cta {
+            padding: 6rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(56, 189, 248, 0.05) 100%);
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .about-hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-text {
+                text-align: center;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .story-highlights {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hobbies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .values-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .about-hero {
+                padding: 10rem 0 4rem;
+            }
+            
+            .about-hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .about-hero-subtitle {
+                font-size: 1.125rem;
+            }
+            
+            .hero-stats {
+                gap: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .story-highlights {
+                grid-template-columns: 1fr;
+            }
+            
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hobby-selection {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hobby-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-quote-text {
+                font-size: 1.25rem;
+            }
+            
+            .interactive-section {
+                padding: 2rem 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .about-hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-stats {
+                gap: 1.5rem;
+            }
+            
+            .stat-item {
+                flex: 0 0 calc(33.333% - 1.5rem);
+            }
+            
+            .stat-number {
+                font-size: 1.75rem;
+            }
+            
+            .stat-label {
+                font-size: 0.75rem;
+            }
+            
+            .key-moment {
+                padding: 1.5rem;
+            }
+            
+            .cta-title {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation will be loaded here -->
+    <div id="navbar-container"></div>
+    
+    <main>
+        <!-- About Hero Section -->
+        <section class="about-hero section">
+            <div class="container">
+                <div class="about-hero-content">
+                    <div class="hero-text">
+                        <h1 class="about-hero-title">About <span class="accent">Me</span></h1>
+                        <p class="about-hero-subtitle">
+                            I’m a passionate digital creator and web development enthusiast, continuously learning and building modern web experiences. My interests include UI/UX design, frontend development, and exploring how different technologies work together to create meaningful digital products.
+                        </p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">2+</span>
+                                <span class="stat-label">Years Experience</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">10+</span>
+                                <span class="stat-label">Projects Completed</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">100%</span>
+                                <span class="stat-label">Client Satisfaction</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-image-container">
+                        <img src="assets/img 1.JPG" alt="Siam Rana" class="hero-image">
+                        <div class="image-frame"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Story Section -->
+        <section class="personal-story-section section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">My <span class="accent">Journey</span></h2>
+                    <p class="section-subtitle">From curiosity to craftsmanship - the story behind my passion for web development</p>
+                </div>
+                
+                <div class="story-content">
+                    <div class="story-paragraph">
+                        <p>Growing up in Bangladesh, I’ve always been curious about technology and how the web works behind the scenes. What started as simple curiosity slowly turned into passion when I began experimenting with basic HTML and CSS, creating small pages just to see ideas come to life. Those early experiments sparked my interest in web development and creative design.</p>
+                    </div>
+                    
+                    <div class="key-moment">
+                        <h4><i class="fas fa-star"></i> The Turning Point</h4>
+                        <p>As I continued learning, building small projects and personal websites became more than just practice. I realized how code and design together can solve problems, express creativity, and turn ideas into real digital experiences. This understanding motivated me to take web development seriously as a long-term goal.</p>
+                    </div>
+                    
+                    <div class="story-paragraph">
+                        <p>What I enjoy most about web development is the balance between creativity and logic. Designing interfaces, structuring layouts, and writing clean code all challenge me to think both visually and technically. Every project teaches me something new and pushes me to improve.</p>
+                        
+                        <p>Beyond coding, I enjoy learning, exploring new tools, and observing good design around me. These experiences help shape my perspective and inspire me to create simple, user-friendly, and thoughtful digital experiences.</p>
+                    </div>
+                    
+                    <div class="story-highlights">
+                        <div class="highlight-card">
+                            <div class="highlight-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3 class="highlight-title">Clean Code</h3>
+                            <p class="highlight-description">Writing maintainable, efficient, and well-documented code that stands the test of time.</p>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <div class="highlight-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h3 class="highlight-title">Beautiful Design</h3>
+                            <p class="highlight-description">Creating visually appealing and user-friendly interfaces that delight users.</p>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <div class="highlight-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h3 class="highlight-title">Fast Performance</h3>
+                            <p class="highlight-description">Optimizing for speed and smooth user experience across all devices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hobbies & Interests Section -->
+        <section class="hobbies-section section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">My <span class="accent">Hobbies</span> & Interests</h2>
+                    <p class="section-subtitle">What I enjoy when I'm not coding - these activities fuel my creativity and keep me inspired</p>
+                </div>
+                
+                <div class="hobbies-grid">
+                    <!-- Web Design & UI Experiments -->
+                    <div class="hobby-card">
+                        <div class="hobby-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3>Web Design & UI Experiments</h3>
+                        <p>Exploring creative layouts, animations, and interactive elements to push the boundaries of user interface design.</p>
+                        <div class="hobby-details">
+                            <i class="fas fa-clock"></i>
+                            <span>Weekly Projects</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Analyzing Modern Interfaces -->
+                    <div class="hobby-card">
+                        <div class="hobby-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Analyzing Website & App Interfaces</h3>
+                        <p>Studying modern UI patterns, user flows, and design systems from leading digital products.</p>
+                        <div class="hobby-details">
+                            <i class="fas fa-clock"></i>
+                            <span>Daily Analysis</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Learning New Technologies -->
+                    <div class="hobby-card">
+                        <div class="hobby-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Learning New Technologies</h3>
+                        <p>Continuously exploring emerging frameworks, tools, and methodologies in web development.</p>
+                        <div class="hobby-details">
+                            <i class="fas fa-clock"></i>
+                            <span>Continuous Learning</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Reading Detective & Thriller -->
+                    <div class="hobby-card">
+                        <div class="hobby-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Reading Detective & Thriller Stories</h3>
+                        <p>Engaging with complex narratives that sharpen analytical thinking and pattern recognition skills.</p>
+                        <div class="hobby-details">
+                            <i class="fas fa-clock"></i>
+                            <span>Evening Relaxation</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Researching New Ideas -->
+                    <div class="hobby-card">
+                        <div class="hobby-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Researching New Ideas Online</h3>
+                        <p>Exploring innovative concepts, trends, and creative approaches across various digital domains.</p>
+                        <div class="hobby-details">
+                            <i class="fas fa-clock"></i>
+                            <span>Daily Exploration</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Photography & Photo Editing -->
+                    <div class="hobby-card">
+                        <div class="hobby-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h3>Photography & Photo Editing</h3>
+                        <p>Capturing visual moments and enhancing them digitally to understand color, composition, and aesthetics.</p>
+                        <div class="hobby-details">
+                            <i class="fas fa-clock"></i>
+                            <span>Weekend Activity</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Problem Solving -->
+                    <div class="hobby-card">
+                        <div class="hobby-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h3>Problem Solving & Logical Thinking</h3>
+                        <p>Tackling complex puzzles and challenges that enhance analytical and systematic thinking abilities.</p>
+                        <div class="hobby-details">
+                            <i class="fas fa-clock"></i>
+                            <span>Mental Exercise</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Goal Setting & Planning -->
+                    <div class="hobby-card">
+                        <div class="hobby-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Setting Goals & Future Planning</h3>
+                        <p>Strategic thinking about personal and professional growth through structured planning and vision setting.</p>
+                        <div class="hobby-details">
+                            <i class="fas fa-clock"></i>
+                            <span>Regular Planning</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Interactive Section -->
+                <div class="interactive-section">
+                    <h3 class="interactive-title">How My Hobbies Influence My Work</h3>
+                    
+                    <div class="hobby-selection">
+                        <button class="hobby-btn active" data-hobby="web-design">Web Design</button>
+                        <button class="hobby-btn" data-hobby="interface-analysis">Interface Analysis</button>
+                        <button class="hobby-btn" data-hobby="learning-tech">Learning Tech</button>
+                        <button class="hobby-btn" data-hobby="reading">Reading</button>
+                        <button class="hobby-btn" data-hobby="researching">Researching</button>
+                        <button class="hobby-btn" data-hobby="photography">Photography</button>
+                        <button class="hobby-btn" data-hobby="problem-solving">Problem Solving</button>
+                        <button class="hobby-btn" data-hobby="goal-setting">Goal Setting</button>
+                    </div>
+                    
+                    <div class="hobby-detail-content">
+                        <h4 id="detail-title">Web Design & UI Experiments</h4>
+                        <p id="detail-text">My passion for UI experimentation directly enhances my professional projects. Exploring creative layouts and interactive elements in my personal time allows me to bring innovative solutions to client work. The boundary-pushing approaches I test in hobby projects often become refined techniques in professional applications, keeping my work fresh and user-focused.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values & Philosophy Section -->
+        <section class="values-section section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">My <span class="accent">Values</span> & Philosophy</h2>
+                    <p class="section-subtitle">The principles that guide my work and approach to web development</p>
+                </div>
+                
+                <div class="values-grid">
+                    <div class="value-card">
+                        <h3><i class="fas fa-user-check"></i> User-Centered Design</h3>
+                        <p>I believe that great design starts with understanding the user. Every decision is made with the end-user in mind, ensuring intuitive and enjoyable experiences.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <h3><i class="fas fa-code"></i> Clean & Maintainable Code</h3>
+                        <p>Writing code that's not just functional but also clean, organized, and easy to maintain. Good code is a gift to your future self and other developers.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <h3><i class="fas fa-lightbulb"></i> Continuous Learning</h3>
+                        <p>The tech landscape evolves rapidly. I'm committed to staying current with new technologies, tools, and best practices through constant learning.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <h3><i class="fas fa-handshake"></i> Honest Communication</h3>
+                        <p>Clear, transparent communication builds trust. I believe in being honest about capabilities, timelines, and challenges from the start.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <h3><i class="fas fa-rocket"></i> Performance Matters</h3>
+                        <p>Fast, efficient websites aren't just nice-to-have - they're essential. I optimize for performance to ensure the best possible user experience.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <h3><i class="fas fa-heart"></i> Passion for Quality</h3>
+                        <p>I don't just build websites; I craft digital experiences. Every detail matters, from the overall concept to the smallest interaction.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quote Section -->
+        <section class="about-quote section">
+            <div class="container">
+                <div class="quote-container">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <blockquote class="about-quote-text">
+                        <p>"The only way to do great work is to love what you do. If you haven't found it yet, keep looking. Don't settle."</p>
+                        <cite>Steve Jobs</cite>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="about-cta section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2 class="cta-title">Want to Know More?</h2>
+                    <p class="cta-subtitle">
+                        Let's connect and discuss how we can work together on your next project.
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="contact.html" class="btn btn-primary">
+                            <i class="fas fa-envelope"></i>
+                            Get In Touch
+                        </a>
+                        <a href="projects.html" class="btn btn-secondary">
+                            <i class="fas fa-code"></i>
+                            View My Work
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer-container"></div>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+    
+    <!-- About Page Specific JavaScript -->
+    <script>
+        // About page specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load navbar and footer
+            loadComponents();
+            
+            // Initialize interactive hobbies section
+            initInteractiveHobbies();
+            
+            // Initialize animations
+            initAnimations();
+            
+            // Initialize card interactions
+            initCardInteractions();
+        });
+        
+        function loadComponents() {
+            // Load navbar
+            fetch('components/navbar.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('navbar-container').innerHTML = data;
+                    // Update active nav link
+                    updateActiveNav();
+                    // Re-initialize theme toggle
+                    if (typeof initThemeToggle === 'function') {
+                        initThemeToggle();
+                    }
+                    // Re-initialize mobile nav
+                    if (typeof initMobileNav === 'function') {
+                        initMobileNav();
+                    }
+                })
+                .catch(error => console.error('Error loading navbar:', error));
+            
+            // Load footer
+            fetch('components/footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error loading footer:', error));
+        }
+        
+        function updateActiveNav() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === 'about.html') {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+        
+        function initInteractiveHobbies() {
+            const hobbyButtons = document.querySelectorAll('.hobby-btn');
+            const detailTitle = document.getElementById('detail-title');
+            const detailText = document.getElementById('detail-text');
+            
+            // Hobby details data
+            const hobbyDetails = {
+                'web-design': {
+                    title: 'Web Design & UI Experiments',
+                    text: 'My passion for UI experimentation directly enhances my professional projects. Exploring creative layouts and interactive elements in my personal time allows me to bring innovative solutions to client work. The boundary-pushing approaches I test in hobby projects often become refined techniques in professional applications, keeping my work fresh and user-focused.'
+                },
+                'interface-analysis': {
+                    title: 'Analyzing Website & App Interfaces',
+                    text: 'Studying successful digital products helps me understand what makes interfaces work. I analyze user flows, interaction patterns, and design systems from leading apps and websites. This analytical approach informs my own design decisions, ensuring I create intuitive and effective user experiences based on proven patterns and best practices.'
+                },
+                'learning-tech': {
+                    title: 'Learning New Technologies',
+                    text: 'The web development landscape constantly evolves, and staying current is essential. I dedicate time each week to exploring new frameworks, tools, and methodologies. This continuous learning allows me to choose the right technology for each project and implement modern solutions that are efficient, scalable, and maintainable.'
+                },
+                'reading': {
+                    title: 'Reading Detective & Thriller Stories',
+                    text: 'Engaging with complex narratives sharpens my analytical thinking and pattern recognition skills. Just like solving a mystery, web development requires piecing together clues, identifying patterns, and thinking several steps ahead. This mental exercise enhances my problem-solving abilities and helps me approach complex projects with a systematic, detail-oriented mindset.'
+                },
+                'researching': {
+                    title: 'Researching New Ideas Online',
+                    text: 'The internet is a constant source of inspiration and innovation. I regularly explore design trends, development techniques, and creative concepts from around the world. This research helps me stay ahead of trends, discover new approaches, and bring fresh perspectives to every project I work on.'
+                },
+                'photography': {
+                    title: 'Photography & Photo Editing',
+                    text: 'Photography teaches me about composition, lighting, and visual storytelling. These principles directly translate to web design, helping me create balanced layouts, effective visual hierarchies, and compelling user interfaces. Photo editing skills also enhance my ability to work with images in web projects, ensuring they are optimized, properly formatted, and visually appealing.'
+                },
+                'problem-solving': {
+                    title: 'Problem Solving & Logical Thinking',
+                    text: 'Tackling puzzles and logical challenges keeps my mind sharp and improves my analytical skills. This directly benefits my development work, where I regularly encounter complex problems that require creative, systematic solutions. The patience and persistence developed through problem-solving hobbies are invaluable when debugging code or optimizing performance.'
+                },
+                'goal-setting': {
+                    title: 'Setting Goals & Future Planning',
+                    text: 'Strategic planning for personal growth helps me approach professional projects with clarity and purpose. I apply the same goal-setting and planning techniques to my work, ensuring projects stay on track, milestones are met, and objectives are clearly defined. This structured approach leads to more organized, efficient, and successful project outcomes.'
+                }
+            };
+            
+            hobbyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    hobbyButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Get hobby data
+                    const hobbyId = this.getAttribute('data-hobby');
+                    const hobbyData = hobbyDetails[hobbyId];
+                    
+                    // Animate content change
+                    const detailContainer = document.querySelector('.hobby-detail-content');
+                    detailContainer.style.opacity = '0.5';
+                    
+                    setTimeout(() => {
+                        detailTitle.textContent = hobbyData.title;
+                        detailText.textContent = hobbyData.text;
+                        detailContainer.style.opacity = '1';
+                        
+                        // Add subtle scale effect
+                        detailContainer.style.transform = 'scale(1.02)';
+                        setTimeout(() => {
+                            detailContainer.style.transform = 'scale(1)';
+                        }, 200);
+                    }, 200);
+                });
+            });
+        }
+        
+        function initCardInteractions() {
+            // Highlight cards interactions
+            const highlightCards = document.querySelectorAll('.highlight-card, .value-card');
+            highlightCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Add pulse effect on click
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-10px)';
+                    }, 150);
+                });
+            });
+        }
+        
+        function initAnimations() {
+            // Add scroll animations
+            const elements = document.querySelectorAll('.hobby-card, .highlight-card, .value-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            elements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transitionDelay = `${index * 0.1}s`;
+                observer.observe(element);
+            });
+            
+            // Add CSS animation
+            const style = document.createElement('style');
+            style.textContent = `
+                .hobby-card.animate-in,
+                .highlight-card.animate-in,
+                .value-card.animate-in {
+                    animation: slideUpFadeIn 0.6s ease forwards;
+                }
+                
+                @keyframes slideUpFadeIn {
+                    from {
+                        opacity: 0;
+                        transform: translateY(30px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    </script>
+</body>
+</html>

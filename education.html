@@ -1,0 +1,1925 @@
+[file name]: education.html
+[file content begin]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education | Siam Rana Portfolio</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Siam Rana's educational journey - Currently in Class 10 (Science), aspiring web developer from Barishal, Bangladesh.">
+    <meta name="keywords" content="education, Siam Rana, Class 10, Science, SSC 2026, Barishal, student portfolio">
+    <meta name="author" content="Siam Rana">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <!-- Theme preference detection -->
+    <script>
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const storedTheme = localStorage.getItem('theme');
+        
+        if (storedTheme === 'light' || (!storedTheme && !prefersDarkScheme.matches)) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
+    
+    <!-- Education Page Specific Styles -->
+    <style>
+        /* Education Hero Section - Matching Portfolio Design */
+        .education-hero {
+            padding: 12rem 0 6rem;
+            background: linear-gradient(135deg, rgba(2, 6, 23, 0.9) 0%, rgba(17, 24, 39, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        [data-theme="light"] .education-hero {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            color: var(--text-primary);
+        }
+        
+        .education-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .education-hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .accent {
+            color: var(--primary-color);
+        }
+        
+        .education-hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+        }
+        
+        .education-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        [data-theme="light"] .education-stats {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            display: block;
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        /* Education Filters Section - Matching Projects/Products */
+        .education-filters-section {
+            padding: 4rem 0;
+            background-color: var(--surface-color);
+        }
+        
+        .filters-container {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+        
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .filters-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+        
+        .filters-header h2 .accent {
+            color: var(--primary-color);
+        }
+        
+        .filter-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--surface-color);
+            border: 2px solid var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        .filter-btn i {
+            font-size: 0.875rem;
+        }
+        
+        .filter-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        /* Educational Journey Grid - Matching Projects Grid */
+        .journey-section {
+            padding: 4rem 0;
+        }
+        
+        .journey-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+        
+        .journey-card {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .journey-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+        
+        .journey-image {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+        
+        .journey-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .journey-card:hover .journey-image img {
+            transform: scale(1.05);
+        }
+        
+        .journey-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 1;
+            color: white;
+        }
+        
+        /* Badge color variations */
+        .badge-current {
+            background-color: var(--primary-color) !important;
+        }
+        
+        .badge-completed {
+            background-color: var(--success-color) !important;
+        }
+        
+        .badge-upcoming {
+            background-color: var(--warning-color) !important;
+        }
+        
+        .badge-school {
+            background-color: #8b5cf6 !important;
+        }
+        
+        .badge-achievement {
+            background-color: var(--danger-color) !important;
+        }
+        
+        .journey-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .journey-category {
+            display: inline-block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            background-color: rgba(37, 99, 235, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+        
+        .journey-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+        
+        .journey-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .journey-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        .journey-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .journey-duration {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .journey-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tag {
+            padding: 0.5rem 1rem;
+            background-color: var(--surface-color);
+            color: var(--text-muted);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .details-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: var(--border-radius-sm);
+            font-weight: 500;
+            transition: var(--transition);
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            width: fit-content;
+        }
+        
+        .details-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow-color);
+            background-color: var(--primary-color-dark);
+            gap: 0.75rem;
+        }
+        
+        /* Current Education Highlight */
+        .current-highlight {
+            padding: 4rem 0;
+            background-color: var(--surface-color);
+        }
+        
+        .highlight-card {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius-lg);
+            padding: 3rem;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .highlight-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            padding: 0.5rem 1.25rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .highlight-header {
+            margin-bottom: 2rem;
+        }
+        
+        .highlight-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .highlight-subtitle {
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            background-color: var(--surface-color);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+        
+        .highlight-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .highlight-item h4 {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+        
+        .highlight-item p {
+            font-size: 1rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .subjects-section {
+            margin-bottom: 2rem;
+        }
+        
+        .subjects-section h4 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .subjects-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        
+        .subject-tag {
+            padding: 0.5rem 1rem;
+            background-color: var(--surface-color);
+            color: var(--text-primary);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+        }
+        
+        /* Achievements Section - Matching Cards */
+        .achievements-section {
+            padding: 4rem 0;
+            background-color: var(--surface-color);
+        }
+        
+        .achievements-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+        
+        .achievement-card {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+        
+        .achievement-header {
+            padding: 2rem 2rem 1.5rem;
+        }
+        
+        .achievement-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .achievement-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+        
+        .achievement-year {
+            display: inline-block;
+            padding: 0.375rem 1rem;
+            background-color: var(--surface-color);
+            color: var(--text-muted);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .achievement-body {
+            padding: 0 2rem 2rem;
+            flex-grow: 1;
+        }
+        
+        .achievement-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        /* Future Goals Timeline */
+        .future-goals-section {
+            padding: 6rem 0;
+        }
+        
+        .goals-container {
+            max-width: 800px;
+            margin: 3rem auto 0;
+            position: relative;
+        }
+        
+        .goals-container::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--border-color);
+        }
+        
+        .goal-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 80px;
+        }
+        
+        .goal-timeline {
+            position: absolute;
+            left: 0;
+            width: 60px;
+            text-align: center;
+        }
+        
+        .goal-year {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .goal-circle {
+            width: 16px;
+            height: 16px;
+            background-color: var(--card-color);
+            border: 3px solid var(--primary-color);
+            border-radius: 50%;
+            position: relative;
+            left: 22px;
+        }
+        
+        .goal-content {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+        
+        .goal-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        
+        .goal-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .goal-progress {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 8px;
+            background-color: var(--surface-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 4px;
+            transition: width 1.5s ease;
+        }
+        
+        .progress-text {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            min-width: 120px;
+        }
+        
+        /* Education CTA */
+        .education-cta {
+            padding: 6rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(56, 189, 248, 0.05) 100%);
+        }
+        
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Load More Button */
+        .load-more-container {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .load-more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .loading-icon {
+            display: none;
+        }
+        
+        .load-more-btn.loading .loading-icon {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .journey-container,
+            .achievements-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .education-hero-title {
+                font-size: 3rem;
+            }
+            
+            .filters-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .highlight-card {
+                padding: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .education-hero {
+                padding: 10rem 0 4rem;
+            }
+            
+            .education-hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .education-stats {
+                gap: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .journey-image,
+            .achievement-card {
+                height: 200px;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .filter-btn {
+                padding: 0.625rem 1.25rem;
+                font-size: 0.875rem;
+            }
+            
+            .highlight-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .goals-container::before {
+                left: 20px;
+            }
+            
+            .goal-item {
+                padding-left: 60px;
+            }
+            
+            .goal-timeline {
+                width: 40px;
+            }
+            
+            .goal-circle {
+                left: 12px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .journey-container,
+            .achievements-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .education-hero-title {
+                font-size: 2rem;
+            }
+            
+            .education-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .filter-buttons {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 1rem;
+            }
+            
+            .filter-btn {
+                flex-shrink: 0;
+            }
+            
+            .filters-container {
+                padding: 1.5rem;
+            }
+            
+            .journey-content,
+            .achievement-header,
+            .achievement-body {
+                padding: 1.5rem;
+            }
+            
+            .filter-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .journey-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .highlight-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation will be loaded here -->
+    <div id="navbar-container"></div>
+    
+    <main>
+        <!-- Education Hero Section -->
+        <section class="education-hero section">
+            <div class="container">
+                <div class="education-hero-content">
+                    <h1 class="education-hero-title">My <span class="accent">Education</span></h1>
+                    <p class="education-hero-subtitle">
+                        My academic journey and continuous learning path. Currently pursuing 
+                        secondary education while developing skills in web development and technology.
+                    </p>
+                    <div class="education-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">Class 10</span>
+                            <span class="stat-label">Current Grade</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">Science</span>
+                            <span class="stat-label">Department</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">2026</span>
+                            <span class="stat-label">SSC Batch</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">A+</span>
+                            <span class="stat-label">Target Result</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Filters -->
+        <section class="education-filters-section section">
+            <div class="container">
+                <div class="filters-container">
+                    <div class="filters-header">
+                        <h2>Browse Educational <span class="accent">Journey</span></h2>
+                    </div>
+                    
+                    <p class="filter-subtitle">Filter educational milestones and achievements by category</p>
+                    
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">
+                            <i class="fas fa-layer-group"></i>
+                            All Journey
+                        </button>
+                        <button class="filter-btn" data-filter="current">
+                            <i class="fas fa-graduation-cap"></i>
+                            Current Studies
+                        </button>
+                        <button class="filter-btn" data-filter="school">
+                            <i class="fas fa-school"></i>
+                            Schools
+                        </button>
+                        <button class="filter-btn" data-filter="achievement">
+                            <i class="fas fa-trophy"></i>
+                            Achievements
+                        </button>
+                        <button class="filter-btn" data-filter="certificate">
+                            <i class="fas fa-certificate"></i>
+                            Certificates
+                        </button>
+                        <button class="filter-btn" data-filter="future">
+                            <i class="fas fa-bullseye"></i>
+                            Future Goals
+                        </button>
+                    </div>
+                    
+                    <div class="filter-info">
+                        <span id="filterCount">Showing 8 of 12 milestones</span>
+                        <span id="activeFilter">All Journey</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Educational Journey Grid -->
+        <section class="journey-section section">
+            <div class="container">
+                <div class="journey-container" id="journey-container">
+                    <!-- Educational milestones will be loaded here -->
+                </div>
+                
+                <div class="load-more-container">
+                    <button class="btn btn-primary load-more-btn" id="loadMoreBtn">
+                        <i class="fas fa-spinner loading-icon"></i>
+                        Load More Milestones
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Current Education Highlight -->
+        <section class="current-highlight section">
+            <div class="container">
+                <div class="highlight-card">
+                    <div class="highlight-badge">
+                        <i class="fas fa-star"></i>
+                        Current Focus
+                    </div>
+                    
+                    <div class="highlight-header">
+                        <h2 class="highlight-title">Class 10 (Science Department)</h2>
+                        <p class="highlight-subtitle">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Barishal Government High School, Barishal, Bangladesh
+                        </p>
+                    </div>
+                    
+                    <div class="highlight-grid">
+                        <div class="highlight-item">
+                            <i class="fas fa-user-graduate"></i>
+                            <div>
+                                <h4>Class</h4>
+                                <p>10 (Science Department)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>
+                                <h4>Batch</h4>
+                                <p>2026 (SSC)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <i class="fas fa-book-open"></i>
+                            <div>
+                                <h4>Curriculum</h4>
+                                <p>National Curriculum (Bangla Medium)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h4>Performance</h4>
+                                <p>Consistent A+ in previous classes</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="subjects-section">
+                        <h4>Current Subjects</h4>
+                        <div class="subjects-list">
+                            <span class="subject-tag">Physics</span>
+                            <span class="subject-tag">Chemistry</span>
+                            <span class="subject-tag">Higher Mathematics</span>
+                            <span class="subject-tag">Biology</span>
+                            <span class="subject-tag">Bangla</span>
+                            <span class="subject-tag">English</span>
+                            <span class="subject-tag">Information Technology</span>
+                            <span class="subject-tag">Religion Studies</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Academic Achievements -->
+        <section class="achievements-section section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Academic <span class="accent">Achievements</span></h2>
+                    <p class="section-subtitle">Recognitions and accomplishments throughout my educational journey</p>
+                </div>
+                
+                <div class="achievements-container" id="achievements-container">
+                    <!-- Achievements will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Goals Timeline -->
+        <section class="future-goals-section section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Future <span class="accent">Aspirations</span></h2>
+                    <p class="section-subtitle">My academic and career goals for the coming years</p>
+                </div>
+                
+                <div class="goals-container">
+                    <!-- 2026 Goal -->
+                    <div class="goal-item">
+                        <div class="goal-timeline">
+                            <span class="goal-year">2026</span>
+                            <div class="goal-circle"></div>
+                        </div>
+                        <div class="goal-content">
+                            <h3 class="goal-title">SSC Examination</h3>
+                            <p class="goal-description">
+                                Complete Secondary School Certificate examination with GPA 5.0
+                            </p>
+                            <div class="goal-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%"></div>
+                                </div>
+                                <span class="progress-text">In Progress (60%)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 2027-2028 Goal -->
+                    <div class="goal-item">
+                        <div class="goal-timeline">
+                            <span class="goal-year">2027-2028</span>
+                            <div class="goal-circle"></div>
+                        </div>
+                        <div class="goal-content">
+                            <h3 class="goal-title">HSC in Science</h3>
+                            <p class="goal-description">
+                                Pursue Higher Secondary Certificate in Science stream (Physics, Chemistry, Mathematics)
+                            </p>
+                            <div class="goal-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 10%"></div>
+                                </div>
+                                <span class="progress-text">Planning Stage</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 2029-2032 Goal -->
+                    <div class="goal-item">
+                        <div class="goal-timeline">
+                            <span class="goal-year">2029-2032</span>
+                            <div class="goal-circle"></div>
+                        </div>
+                        <div class="goal-content">
+                            <h3 class="goal-title">University Education</h3>
+                            <p class="goal-description">
+                                Bachelor's degree in Computer Science or Software Engineering
+                            </p>
+                            <div class="goal-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 5%"></div>
+                                </div>
+                                <span class="progress-text">Future Goal</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Continuous Goal -->
+                    <div class="goal-item">
+                        <div class="goal-timeline">
+                            <span class="goal-year">Continuous</span>
+                            <div class="goal-circle"></div>
+                        </div>
+                        <div class="goal-content">
+                            <h3 class="goal-title">Skill Development</h3>
+                            <p class="goal-description">
+                                Continue learning web development, programming, and emerging technologies
+                            </p>
+                            <div class="goal-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 70%"></div>
+                                </div>
+                                <span class="progress-text">Actively Learning</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="education-cta section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2 class="cta-title">Balancing Education & Passion</h2>
+                    <p class="cta-subtitle">
+                        While pursuing academic excellence in science, I'm also developing skills 
+                        in web development and technology. Let's connect about learning opportunities!
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="contact.html" class="btn btn-primary">
+                            <i class="fas fa-envelope"></i>
+                            Contact Me
+                        </a>
+                        <a href="index.html" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer-container"></div>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+    
+    <!-- Education Page Specific JavaScript -->
+    <script>
+        // Education milestones data
+        const educationMilestones = [
+            {
+                id: 1,
+                title: "Current Studies - Class 10 (Science)",
+                category: "current",
+                badge: "current",
+                badgeText: "Current",
+                description: "Pursuing Class 10 in Science Department at Barishal Government High School. Preparing for SSC Examination 2026 with target GPA 5.0.",
+                image: "https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2024 - 2026",
+                duration: "2 Years",
+                tags: ["Science", "SSC", "Class 10", "Bangladesh"],
+                details: {
+                    institution: "Barishal Government High School",
+                    location: "Barishal, Bangladesh",
+                    subjects: ["Physics", "Chemistry", "Mathematics", "Biology", "Bangla", "English"]
+                }
+            },
+            {
+                id: 2,
+                title: "Class 9 Annual Examination",
+                category: "achievement",
+                badge: "achievement",
+                badgeText: "Achievement",
+                description: "Scored A+ with 92.5% marks in Class 9 annual examination. Received certificate of excellence.",
+                image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2023",
+                duration: "Academic Year",
+                tags: ["Academic", "Excellence", "Certificate", "Result"],
+                details: {
+                    result: "A+ (92.5%)",
+                    position: "Top 5% of class",
+                    recognition: "Certificate of Excellence"
+                }
+            },
+            {
+                id: 3,
+                title: "Primary Education Completion",
+                category: "school",
+                badge: "completed",
+                badgeText: "Completed",
+                description: "Completed primary education at Barishal Primary School with excellent academic performance.",
+                image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2013 - 2018",
+                duration: "5 Years",
+                tags: ["Primary", "School", "Foundation", "Education"],
+                details: {
+                    institution: "Barishal Primary School",
+                    location: "Barishal, Bangladesh",
+                    achievement: "Primary Scholarship recipient"
+                }
+            },
+            {
+                id: 4,
+                title: "Science Fair Participation",
+                category: "achievement",
+                badge: "achievement",
+                badgeText: "Achievement",
+                description: "Participated in school science fair with project on renewable energy sources.",
+                image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2023",
+                duration: "Event",
+                tags: ["Science Fair", "Renewable Energy", "Project", "Competition"],
+                details: {
+                    project: "Renewable Energy Sources",
+                    level: "School Level",
+                    recognition: "Participation Certificate"
+                }
+            },
+            {
+                id: 5,
+                title: "Perfect Attendance Award",
+                category: "certificate",
+                badge: "achievement",
+                badgeText: "Certificate",
+                description: "Awarded for 100% attendance throughout the academic year 2022.",
+                image: "https://images.unsplash.com/photo-1561089489-f13d5e730d72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2022",
+                duration: "Academic Year",
+                tags: ["Attendance", "Award", "Recognition", "Discipline"],
+                details: {
+                    year: "2022",
+                    class: "Class 8",
+                    attendance: "100%"
+                }
+            },
+            {
+                id: 6,
+                title: "Primary Scholarship",
+                category: "certificate",
+                badge: "achievement",
+                badgeText: "Certificate",
+                description: "Government scholarship awarded for excellent performance in primary education.",
+                image: "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2018",
+                duration: "Annual",
+                tags: ["Scholarship", "Government", "Merit", "Primary"],
+                details: {
+                    type: "Government Scholarship",
+                    class: "Class 5",
+                    basis: "Merit-based"
+                }
+            },
+            {
+                id: 7,
+                title: "Future: HSC Studies",
+                category: "future",
+                badge: "upcoming",
+                badgeText: "Future",
+                description: "Plan to pursue Higher Secondary Certificate in Science stream after SSC completion.",
+                image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2027 - 2028",
+                duration: "2 Years",
+                tags: ["Future", "HSC", "Science", "College"],
+                details: {
+                    stream: "Science",
+                    subjects: ["Physics", "Chemistry", "Mathematics", "Biology"],
+                    target: "Reputed college admission"
+                }
+            },
+            {
+                id: 8,
+                title: "Science Club Membership",
+                category: "achievement",
+                badge: "achievement",
+                badgeText: "Activity",
+                description: "Active member of school science club, participating in experiments and discussions.",
+                image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2022 - Present",
+                duration: "Ongoing",
+                tags: ["Science Club", "Extracurricular", "Learning", "Experiments"],
+                details: {
+                    role: "Active Member",
+                    activities: ["Experiments", "Discussions", "Projects"],
+                    duration: "2022 - Present"
+                }
+            },
+            {
+                id: 9,
+                title: "Future: University Education",
+                category: "future",
+                badge: "upcoming",
+                badgeText: "Future",
+                description: "Aspire to pursue Computer Science degree in a reputed university.",
+                image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2029 - 2032",
+                duration: "4 Years",
+                tags: ["University", "Computer Science", "Bachelor's", "Higher Education"],
+                details: {
+                    degree: "Bachelor of Science",
+                    field: "Computer Science",
+                    duration: "4 Years"
+                }
+            },
+            {
+                id: 10,
+                title: "Technology Skill Development",
+                category: "current",
+                badge: "current",
+                badgeText: "Skill",
+                description: "Self-learning web development and programming alongside academic studies.",
+                image: "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2020 - Present",
+                duration: "Ongoing",
+                tags: ["Web Development", "Programming", "Self-Learning", "Skills"],
+                details: {
+                    skills: ["HTML", "CSS", "JavaScript", "React"],
+                    status: "Continuous Learning",
+                    projects: "Portfolio development"
+                }
+            }
+        ];
+
+        // Achievements data
+        const achievements = [
+            {
+                id: 1,
+                title: "Consistent Academic Excellence",
+                icon: "fas fa-graduation-cap",
+                description: "Maintained A+ grades consistently from class 1 to present class 10",
+                year: "2013 - Present"
+            },
+            {
+                id: 2,
+                title: "Primary Scholarship",
+                icon: "fas fa-award",
+                description: "Government scholarship awarded for outstanding academic performance in primary education",
+                year: "2018"
+            },
+            {
+                id: 3,
+                title: "Perfect Attendance",
+                icon: "fas fa-calendar-check",
+                description: "Recognized for 100% attendance in multiple academic years",
+                year: "2019, 2022"
+            },
+            {
+                id: 4,
+                title: "Science Fair Participant",
+                icon: "fas fa-flask",
+                description: "Participated in school science fair with project on renewable energy",
+                year: "2023"
+            },
+            {
+                id: 5,
+                title: "Top Performer",
+                icon: "fas fa-chart-line",
+                description: "Consistently ranked in top 10% of class in all examinations",
+                year: "Ongoing"
+            },
+            {
+                id: 6,
+                title: "Science Club Member",
+                icon: "fas fa-users",
+                description: "Active member of school science club, participating in experiments and discussions",
+                year: "2022 - Present"
+            }
+        ];
+
+        // DOM Elements
+        let journeyContainer;
+        let achievementsContainer;
+        let loadMoreBtn;
+        let filterButtons;
+        let filterCount;
+        let activeFilter;
+        
+        // State
+        let visibleCount = 8;
+        let currentFilter = 'all';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize elements
+            journeyContainer = document.getElementById('journey-container');
+            achievementsContainer = document.getElementById('achievements-container');
+            loadMoreBtn = document.getElementById('loadMoreBtn');
+            filterButtons = document.querySelectorAll('.filter-btn');
+            filterCount = document.getElementById('filterCount');
+            activeFilter = document.getElementById('activeFilter');
+            
+            // Load navbar and footer
+            loadComponents();
+            
+            // Initialize journey milestones
+            renderJourneyMilestones();
+            
+            // Initialize achievements
+            renderAchievements();
+            
+            // Initialize filter buttons
+            initFilterButtons();
+            
+            // Initialize load more button
+            initLoadMore();
+            
+            // Initialize animations
+            initAnimations();
+            
+            // Update filter info
+            updateFilterInfo();
+        });
+        
+        function loadComponents() {
+            // Load navbar
+            fetch('components/navbar.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('navbar-container').innerHTML = data;
+                    // Update active nav link
+                    updateActiveNav();
+                    // Re-initialize theme toggle
+                    if (typeof initThemeToggle === 'function') {
+                        initThemeToggle();
+                    }
+                    // Re-initialize mobile nav
+                    if (typeof initMobileNav === 'function') {
+                        initMobileNav();
+                    }
+                })
+                .catch(error => console.error('Error loading navbar:', error));
+            
+            // Load footer
+            fetch('components/footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error loading footer:', error));
+        }
+        
+        function updateActiveNav() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === 'education.html') {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+        
+        function initFilterButtons() {
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Update current filter
+                    currentFilter = this.getAttribute('data-filter');
+                    
+                    // Reset visible count
+                    visibleCount = 8;
+                    
+                    // Re-render journey milestones
+                    renderJourneyMilestones();
+                    
+                    // Update load more button visibility
+                    updateLoadMoreButton();
+                    
+                    // Update filter info
+                    updateFilterInfo();
+                });
+            });
+        }
+        
+        function initLoadMore() {
+            loadMoreBtn.addEventListener('click', function() {
+                // Show loading state
+                this.classList.add('loading');
+                
+                // Simulate loading delay
+                setTimeout(() => {
+                    // Increase visible count
+                    visibleCount += 4;
+                    
+                    // Re-render journey milestones
+                    renderJourneyMilestones();
+                    
+                    // Remove loading state
+                    this.classList.remove('loading');
+                    
+                    // Update load more button visibility
+                    updateLoadMoreButton();
+                    
+                    // Update filter info
+                    updateFilterInfo();
+                }, 500);
+            });
+        }
+        
+        function initAnimations() {
+            // Add animation delay based on position
+            const journeyCards = document.querySelectorAll('.journey-card');
+            journeyCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            const achievementCards = document.querySelectorAll('.achievement-card');
+            achievementCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            const goalItems = document.querySelectorAll('.goal-item');
+            goalItems.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.2}s`;
+            });
+        }
+        
+        function getFilteredMilestones() {
+            return educationMilestones.filter(milestone => {
+                // Apply category filter
+                if (currentFilter !== 'all' && milestone.category !== currentFilter) {
+                    return false;
+                }
+                
+                return true;
+            });
+        }
+        
+        function renderJourneyMilestones() {
+            const filteredMilestones = getFilteredMilestones();
+            const milestonesToShow = filteredMilestones.slice(0, visibleCount);
+            
+            // Clear container
+            journeyContainer.innerHTML = '';
+            
+            if (milestonesToShow.length === 0) {
+                journeyContainer.innerHTML = `
+                    <div class="no-milestones-message" style="grid-column: 1/-1; text-align: center; padding: 4rem 2rem;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
+                        <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">No Milestones Found</h3>
+                        <p style="color: var(--text-secondary);">Try adjusting your filter criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Render milestones
+            milestonesToShow.forEach(milestone => {
+                const journeyCard = createJourneyCard(milestone);
+                journeyContainer.appendChild(journeyCard);
+            });
+            
+            // Initialize animations
+            setTimeout(initAnimations, 100);
+        }
+        
+        function createJourneyCard(milestone) {
+            const card = document.createElement('article');
+            card.className = 'journey-card';
+            
+            // Create tags HTML
+            const tagsHTML = milestone.tags.map(tag => 
+                `<span class="tag">${tag}</span>`
+            ).join('');
+            
+            // Format category
+            const categoryText = milestone.category.charAt(0).toUpperCase() + milestone.category.slice(1);
+            
+            card.innerHTML = `
+                <div class="journey-image">
+                    <img src="${milestone.image}" alt="${milestone.title}" loading="lazy">
+                    <div class="journey-badge badge-${milestone.badge}">${milestone.badgeText}</div>
+                </div>
+                <div class="journey-content">
+                    <span class="journey-category">${categoryText}</span>
+                    <h3 class="journey-title">${milestone.title}</h3>
+                    <p class="journey-description">${milestone.description}</p>
+                    
+                    <div class="journey-meta">
+                        <div class="journey-date">
+                            <i class="far fa-calendar"></i>
+                            <span>${milestone.date}</span>
+                        </div>
+                        <div class="journey-duration">
+                            <i class="far fa-clock"></i>
+                            <span>${milestone.duration}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="journey-tags">
+                        ${tagsHTML}
+                    </div>
+                    
+                    <button class="details-btn" data-milestone="${milestone.id}">
+                        View Details →
+                    </button>
+                </div>
+            `;
+            
+            // Add click event to details button
+            const detailsBtn = card.querySelector('.details-btn');
+            detailsBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const milestoneId = this.getAttribute('data-milestone');
+                const milestoneData = educationMilestones.find(m => m.id == milestoneId);
+                showMilestoneModal(milestoneData);
+            });
+            
+            // Add card hover interaction
+            card.addEventListener('mouseenter', function() {
+                if (!detailsBtn.matches(':hover')) {
+                    this.style.transform = 'translateY(-12px) scale(1.02)';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            return card;
+        }
+        
+        function renderAchievements() {
+            achievements.forEach(achievement => {
+                const achievementCard = createAchievementCard(achievement);
+                achievementsContainer.appendChild(achievementCard);
+            });
+        }
+        
+        function createAchievementCard(achievement) {
+            const card = document.createElement('article');
+            card.className = 'achievement-card';
+            
+            card.innerHTML = `
+                <div class="achievement-header">
+                    <div class="achievement-icon">
+                        <i class="${achievement.icon}"></i>
+                    </div>
+                    <h3 class="achievement-title">${achievement.title}</h3>
+                    <span class="achievement-year">${achievement.year}</span>
+                </div>
+                <div class="achievement-body">
+                    <p class="achievement-description">${achievement.description}</p>
+                </div>
+            `;
+            
+            return card;
+        }
+        
+        function updateLoadMoreButton() {
+            const filteredMilestones = getFilteredMilestones();
+            
+            if (visibleCount >= filteredMilestones.length) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'inline-flex';
+            }
+        }
+        
+        function updateFilterInfo() {
+            const filteredMilestones = getFilteredMilestones();
+            const showingCount = Math.min(visibleCount, filteredMilestones.length);
+            const totalCount = filteredMilestones.length;
+            
+            // Update count text
+            filterCount.textContent = `Showing ${showingCount} of ${totalCount} milestones`;
+            
+            // Update active filter text
+            let filterText = 'All Journey';
+            if (currentFilter !== 'all') {
+                const activeBtn = document.querySelector('.filter-btn.active');
+                if (activeBtn) {
+                    filterText = activeBtn.textContent.trim();
+                }
+            }
+            activeFilter.textContent = filterText;
+        }
+        
+        function showMilestoneModal(milestone) {
+            // Create modal elements
+            const modal = document.createElement('div');
+            modal.className = 'milestone-modal';
+            
+            // Create details HTML
+            let detailsHTML = '';
+            if (milestone.details) {
+                detailsHTML = '<h4>Details:</h4><ul>';
+                for (const [key, value] of Object.entries(milestone.details)) {
+                    const formattedKey = key.charAt(0).toUpperCase() + key.slice(1).replace(/([A-Z])/g, ' $1');
+                    detailsHTML += `<li><strong>${formattedKey}:</strong> ${Array.isArray(value) ? value.join(', ') : value}</li>`;
+                }
+                detailsHTML += '</ul>';
+            }
+            
+            modal.innerHTML = `
+                <div class="modal-overlay"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>${milestone.title}</h3>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="modal-image">
+                            <img src="${milestone.image}" alt="${milestone.title}">
+                            <span class="modal-badge badge-${milestone.badge}">${milestone.badgeText}</span>
+                        </div>
+                        
+                        <div class="modal-info">
+                            <div class="modal-date">
+                                <i class="far fa-calendar"></i>
+                                <span>${milestone.date} (${milestone.duration})</span>
+                            </div>
+                            
+                            <div class="modal-description">
+                                <p>${milestone.description}</p>
+                            </div>
+                            
+                            <div class="modal-details">
+                                ${detailsHTML}
+                            </div>
+                            
+                            <div class="modal-tags">
+                                <h4>Tags:</h4>
+                                <div class="tags-container">
+                                    ${milestone.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Add CSS for modal
+            const style = document.createElement('style');
+            style.textContent = `
+                .milestone-modal {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    z-index: 10000;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 1rem;
+                }
+                
+                .modal-overlay {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: rgba(0, 0, 0, 0.7);
+                    backdrop-filter: blur(5px);
+                }
+                
+                .modal-content {
+                    position: relative;
+                    background-color: var(--card-color);
+                    border-radius: var(--border-radius-lg);
+                    max-width: 800px;
+                    width: 100%;
+                    max-height: 80vh;
+                    overflow-y: auto;
+                    border: 1px solid var(--border-color);
+                    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                    z-index: 2;
+                }
+                
+                .modal-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 1.5rem 2rem;
+                    border-bottom: 2px solid var(--border-color);
+                    position: sticky;
+                    top: 0;
+                    background-color: var(--card-color);
+                    z-index: 3;
+                }
+                
+                .modal-close {
+                    background: none;
+                    border: none;
+                    font-size: 2rem;
+                    cursor: pointer;
+                    color: var(--text-muted);
+                    line-height: 1;
+                    padding: 0;
+                    width: 30px;
+                    height: 30px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                
+                .modal-close:hover {
+                    color: var(--text-primary);
+                }
+                
+                .modal-body {
+                    padding: 2rem;
+                }
+                
+                .modal-image {
+                    position: relative;
+                    height: 300px;
+                    overflow: hidden;
+                    border-radius: var(--border-radius);
+                    margin-bottom: 2rem;
+                }
+                
+                .modal-image img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+                
+                .modal-badge {
+                    position: absolute;
+                    top: 1rem;
+                    right: 1rem;
+                    padding: 0.5rem 1rem;
+                    border-radius: 50px;
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    color: white;
+                }
+                
+                .modal-info {
+                    display: grid;
+                    gap: 1.5rem;
+                }
+                
+                .modal-date {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.75rem;
+                    color: var(--text-muted);
+                }
+                
+                .modal-description {
+                    color: var(--text-secondary);
+                    line-height: 1.6;
+                }
+                
+                .modal-details h4 {
+                    margin-bottom: 1rem;
+                    color: var(--text-primary);
+                }
+                
+                .modal-details ul {
+                    list-style: none;
+                    padding-left: 0;
+                }
+                
+                .modal-details li {
+                    margin-bottom: 0.5rem;
+                    padding: 0.5rem 0;
+                    border-bottom: 1px solid var(--border-color);
+                }
+                
+                .modal-details li:last-child {
+                    border-bottom: none;
+                }
+                
+                .modal-tags h4 {
+                    margin-bottom: 1rem;
+                    color: var(--text-primary);
+                }
+                
+                .tags-container {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 0.5rem;
+                }
+                
+                @media (max-width: 768px) {
+                    .modal-header {
+                        padding: 1.25rem 1.5rem;
+                    }
+                    
+                    .modal-body {
+                        padding: 1.5rem;
+                    }
+                    
+                    .modal-image {
+                        height: 200px;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Add close functionality
+            const closeBtn = modal.querySelector('.modal-close');
+            const overlay = modal.querySelector('.modal-overlay');
+            
+            closeBtn.addEventListener('click', () => modal.remove());
+            overlay.addEventListener('click', () => modal.remove());
+        }
+    </script>
+</body>
+</html>
+[file content end]

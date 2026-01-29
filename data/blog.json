@@ -1,0 +1,208 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "title": "Mastering CSS Grid: A Complete Guide",
+      "category": "tutorial",
+      "badge": "tutorial",
+      "badgeText": "Tutorial",
+      "excerpt": "Learn how to create complex layouts with CSS Grid through practical examples and real-world use cases.",
+      "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "date": "March 15, 2023",
+      "readTime": "12 min read",
+      "tags": ["CSS", "Grid", "Layout", "Web Design"],
+      "featured": true,
+      "author": {
+        "name": "Siam Rana",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+      }
+    },
+    {
+      "id": 2,
+      "title": "10 JavaScript Performance Tips for 2023",
+      "category": "tips",
+      "badge": "tips",
+      "badgeText": "Tips & Tricks",
+      "excerpt": "Optimize your JavaScript code with these proven techniques to improve performance and user experience.",
+      "image": "https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "date": "February 28, 2023",
+      "readTime": "8 min read",
+      "tags": ["JavaScript", "Performance", "Optimization", "Web Dev"],
+      "featured": false,
+      "author": {
+        "name": "Siam Rana",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Web Design Trends to Watch in 2023",
+      "category": "trends",
+      "badge": "trends",
+      "badgeText": "Trends",
+      "excerpt": "Explore the latest web design trends that are shaping user experiences and interface design this year.",
+      "image": "https://images.unsplash.com/photo-1558655146-9f40138edfeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "date": "February 15, 2023",
+      "readTime": "10 min read",
+      "tags": ["Design", "Trends", "UI/UX", "2023"],
+      "featured": true,
+      "author": {
+        "name": "Siam Rana",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Building Scalable React Applications",
+      "category": "guide",
+      "badge": "guide",
+      "badgeText": "Guide",
+      "excerpt": "A comprehensive guide to building large-scale React applications with maintainable architecture.",
+      "image": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "date": "January 30, 2023",
+      "readTime": "15 min read",
+      "tags": ["React", "Scalability", "Architecture", "Frontend"],
+      "featured": false,
+      "author": {
+        "name": "Siam Rana",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Case Study: E-commerce Performance Optimization",
+      "category": "case-study",
+      "badge": "case-study",
+      "badgeText": "Case Study",
+      "excerpt": "How we improved an e-commerce site's performance by 60% through strategic optimization techniques.",
+      "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "date": "January 20, 2023",
+      "readTime": "14 min read",
+      "tags": ["Case Study", "E-commerce", "Performance", "Optimization"],
+      "featured": true,
+      "author": {
+        "name": "Siam Rana",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+      }
+    },
+    {
+      "id": 6,
+      "title": "Accessibility in Modern Web Design",
+      "category": "web-dev",
+      "badge": "tutorial",
+      "badgeText": "Tutorial",
+      "excerpt": "Implementing accessibility best practices to create inclusive web experiences for all users.",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "date": "January 10, 2023",
+      "readTime": "11 min read",
+      "tags": ["Accessibility", "Web Standards", "Inclusive Design", "A11Y"],
+      "featured": false,
+      "author": {
+        "name": "Siam Rana",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+      }
+    },
+    {
+      "id": 7,
+      "title": "The Psychology of User Interface Design",
+      "category": "ui-ux",
+      "badge": "guide",
+      "badgeText": "Guide",
+      "excerpt": "Understanding user psychology to create intuitive and engaging interface designs.",
+      "image": "https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "date": "December 28, 2022",
+      "readTime": "13 min read",
+      "tags": ["Psychology", "UI/UX", "Design", "User Behavior"],
+      "featured": false,
+      "author": {
+        "name": "Siam Rana",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+      }
+    },
+    {
+      "id": 8,
+      "title": "Mobile-First Design Strategy",
+      "category": "web-dev",
+      "badge": "tips",
+      "badgeText": "Tips",
+      "excerpt": "Why mobile-first design is essential and how to implement it effectively in your projects.",
+      "image": "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "date": "December 15, 2022",
+      "readTime": "9 min read",
+      "tags": ["Mobile", "Responsive", "Design", "Strategy"],
+      "featured": true,
+      "author": {
+        "name": "Siam Rana",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+      }
+    },
+    {
+      "id": 9,
+      "title": "Building a Component Library from Scratch",
+      "category": "tutorial",
+      "badge": "tutorial",
+      "badgeText": "Tutorial",
+      "excerpt": "Step-by-step guide to creating a reusable component library for your web projects.",
+      "image": "https://images.unsplash.com/photo-1555066931-b406094d2b52?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "date": "December 5, 2022",
+      "readTime": "16 min read",
+      "tags": ["Components", "Library", "Reusability", "Design System"],
+      "featured": false,
+      "author": {
+        "name": "Siam Rana",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+      }
+    },
+    {
+      "id": 10,
+      "title": "API Design Best Practices",
+      "category": "web-dev",
+      "badge": "guide",
+      "badgeText": "Guide",
+      "excerpt": "Learn the principles of designing clean, efficient, and developer-friendly APIs.",
+      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "date": "November 25, 2022",
+      "readTime": "12 min read",
+      "tags": ["API", "Backend", "Design", "Best Practices"],
+      "featured": false,
+      "author": {
+        "name": "Siam Rana",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+      }
+    },
+    {
+      "id": 11,
+      "title": "Dark Mode Implementation Strategies",
+      "category": "ui-ux",
+      "badge": "tutorial",
+      "badgeText": "Tutorial",
+      "excerpt": "Different approaches to implementing dark mode in web applications with CSS and JavaScript.",
+      "image": "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "date": "November 15, 2022",
+      "readTime": "10 min read",
+      "tags": ["Dark Mode", "CSS", "JavaScript", "UI"],
+      "featured": true,
+      "author": {
+        "name": "Siam Rana",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+      }
+    },
+    {
+      "id": 12,
+      "title": "Progressive Web Apps: The Future is Here",
+      "category": "trends",
+      "badge": "trends",
+      "badgeText": "Trends",
+      "excerpt": "Exploring how PWAs are changing the landscape of web and mobile application development.",
+      "image": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "date": "November 5, 2022",
+      "readTime": "11 min read",
+      "tags": ["PWA", "Mobile", "Web Apps", "Progressive"],
+      "featured": false,
+      "author": {
+        "name": "Siam Rana",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+      }
+    }
+  ]
+}

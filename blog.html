@@ -1,0 +1,1695 @@
+[file name]: blog.html
+[file content begin]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & Articles | Siam Rana Portfolio</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Read articles and blog posts about web development, design trends, and technology insights from Siam Rana.">
+    <meta name="keywords" content="blog, articles, web development, programming, design, technology, Siam Rana">
+    <meta name="author" content="Siam Rana">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <!-- Theme preference detection -->
+    <script>
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const storedTheme = localStorage.getItem('theme');
+        
+        if (storedTheme === 'light' || (!storedTheme && !prefersDarkScheme.matches)) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
+    
+    <!-- Blog Page Specific Styles -->
+    <style>
+        /* Blog Hero Section - Matching Other Pages */
+        .blog-hero {
+            padding: 12rem 0 6rem;
+            background: linear-gradient(135deg, rgba(2, 6, 23, 0.9) 0%, rgba(17, 24, 39, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        [data-theme="light"] .blog-hero {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            color: var(--text-primary);
+        }
+        
+        .blog-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .blog-hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .accent {
+            color: var(--primary-color);
+        }
+        
+        .blog-hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+        }
+        
+        .blog-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        [data-theme="light"] .blog-stats {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            display: block;
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        /* Blog Filters Section - Matching Projects/Products */
+        .blog-filters-section {
+            padding: 4rem 0;
+            background-color: var(--surface-color);
+        }
+        
+        .filters-container {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+        
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .filters-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+        
+        .filters-header h2 .accent {
+            color: var(--primary-color);
+        }
+        
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            background-color: var(--surface-color);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .filter-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--surface-color);
+            border: 2px solid var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        .filter-btn i {
+            font-size: 0.875rem;
+        }
+        
+        .filter-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        /* Blog Posts Grid - Matching Projects Grid */
+        .blog-grid-section {
+            padding: 4rem 0;
+        }
+        
+        .blog-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+        
+        .blog-card {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+        
+        .blog-image {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .blog-card:hover .blog-image img {
+            transform: scale(1.05);
+        }
+        
+        .blog-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 1;
+        }
+        
+        /* Badge color variations */
+        .badge-tutorial {
+            background-color: var(--primary-color) !important;
+        }
+        
+        .badge-tips {
+            background-color: var(--success-color) !important;
+        }
+        
+        .badge-trends {
+            background-color: var(--warning-color) !important;
+        }
+        
+        .badge-guide {
+            background-color: #8b5cf6 !important;
+        }
+        
+        .badge-case-study {
+            background-color: var(--danger-color) !important;
+        }
+        
+        .badge-featured {
+            background-color: var(--danger-color) !important;
+        }
+        
+        .blog-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .blog-category {
+            display: inline-block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            background-color: rgba(37, 99, 235, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+        
+        .blog-excerpt {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        .blog-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .author-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .blog-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .blog-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tag {
+            padding: 0.5rem 1rem;
+            background-color: var(--surface-color);
+            color: var(--text-muted);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .read-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: var(--border-radius-sm);
+            font-weight: 500;
+            transition: var(--transition);
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            width: fit-content;
+        }
+        
+        .read-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow-color);
+            background-color: var(--primary-color-dark);
+            gap: 0.75rem;
+        }
+        
+        .load-more-container {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .load-more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .loading-icon {
+            display: none;
+        }
+        
+        .load-more-btn.loading .loading-icon {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Newsletter Section */
+        .newsletter-section {
+            padding: 4rem 0;
+            background-color: var(--surface-color);
+        }
+        
+        .newsletter-container {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius-lg);
+            padding: 3rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px var(--shadow-color);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .newsletter-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .newsletter-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 0.875rem 1rem;
+            background-color: var(--surface-color);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            transition: var(--transition);
+        }
+        
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        /* Blog CTA */
+        .blog-cta {
+            padding: 6rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(56, 189, 248, 0.05) 100%);
+        }
+        
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .blog-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .blog-hero-title {
+                font-size: 3rem;
+            }
+            
+            .filters-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            }
+            
+            .newsletter-container {
+                padding: 2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .blog-hero {
+                padding: 10rem 0 4rem;
+            }
+            
+            .blog-hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .blog-stats {
+                gap: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .blog-image {
+                height: 200px;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .filter-btn {
+                padding: 0.625rem 1.25rem;
+                font-size: 0.875rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .blog-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .blog-hero-title {
+                font-size: 2rem;
+            }
+            
+            .blog-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .filter-buttons {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 1rem;
+            }
+            
+            .filter-btn {
+                flex-shrink: 0;
+            }
+            
+            .filters-container {
+                padding: 1.5rem;
+            }
+            
+            .blog-content {
+                padding: 1.5rem;
+            }
+            
+            .filter-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .blog-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .newsletter-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation will be loaded here -->
+    <div id="navbar-container"></div>
+    
+    <main>
+        <!-- Blog Hero Section -->
+        <section class="blog-hero section">
+            <div class="container">
+                <div class="blog-hero-content">
+                    <h1 class="blog-hero-title">Blog & <span class="accent">Articles</span></h1>
+                    <p class="blog-hero-subtitle">
+                        Insights, tutorials, and thoughts on web development, design trends, 
+                        and technology. Learn from my experiences and discoveries.
+                    </p>
+                    <div class="blog-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Articles</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">25K+</span>
+                            <span class="stat-label">Reads</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">4.8★</span>
+                            <span class="stat-label">Avg Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Filters -->
+        <section class="blog-filters-section section">
+            <div class="container">
+                <div class="filters-container">
+                    <div class="filters-header">
+                        <h2>Browse by <span class="accent">Category</span></h2>
+                        <div class="search-box">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" class="search-input" placeholder="Search articles..." id="searchInput">
+                        </div>
+                    </div>
+                    
+                    <p class="filter-subtitle">Filter articles based on topics and categories</p>
+                    
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">
+                            <i class="fas fa-layer-group"></i>
+                            All Articles
+                        </button>
+                        <button class="filter-btn" data-filter="tutorial">
+                            <i class="fas fa-graduation-cap"></i>
+                            Tutorials
+                        </button>
+                        <button class="filter-btn" data-filter="tips">
+                            <i class="fas fa-lightbulb"></i>
+                            Tips & Tricks
+                        </button>
+                        <button class="filter-btn" data-filter="trends">
+                            <i class="fas fa-chart-line"></i>
+                            Trends
+                        </button>
+                        <button class="filter-btn" data-filter="guide">
+                            <i class="fas fa-book"></i>
+                            Guides
+                        </button>
+                        <button class="filter-btn" data-filter="case-study">
+                            <i class="fas fa-flask"></i>
+                            Case Studies
+                        </button>
+                        <button class="filter-btn" data-filter="web-dev">
+                            <i class="fas fa-code"></i>
+                            Web Dev
+                        </button>
+                        <button class="filter-btn" data-filter="ui-ux">
+                            <i class="fas fa-palette"></i>
+                            UI/UX
+                        </button>
+                    </div>
+                    
+                    <div class="filter-info">
+                        <span id="filterCount">Showing 8 of 50 articles</span>
+                        <span id="activeFilter">All Articles</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Grid -->
+        <section class="blog-grid-section section">
+            <div class="container">
+                <div class="blog-container" id="blog-container">
+                    <!-- Blog posts will be loaded here -->
+                </div>
+                
+                <div class="load-more-container">
+                    <button class="btn btn-primary load-more-btn" id="loadMoreBtn">
+                        <i class="fas fa-spinner loading-icon"></i>
+                        Load More Articles
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section section">
+            <div class="container">
+                <div class="newsletter-container">
+                    <div class="newsletter-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h2 class="newsletter-title">Stay Updated</h2>
+                    <p class="newsletter-subtitle">
+                        Subscribe to my newsletter to receive the latest articles, web development tips, 
+                        and exclusive content directly in your inbox.
+                    </p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="blog-cta section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2 class="cta-title">Want to Write Together?</h2>
+                    <p class="cta-subtitle">
+                        Interested in guest posting or collaboration? Let's create valuable content together.
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="contact.html" class="btn btn-primary">
+                            <i class="fas fa-pen-alt"></i>
+                            Contact to Collaborate
+                        </a>
+                        <a href="index.html" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer-container"></div>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+    
+    <!-- Blog Page Specific JavaScript -->
+    <script>
+        // Blog posts data
+        const blogPosts = [
+            {
+                id: 1,
+                title: "Mastering CSS Grid: A Complete Guide",
+                category: "tutorial",
+                badge: "tutorial",
+                badgeText: "Tutorial",
+                excerpt: "Learn how to create complex layouts with CSS Grid through practical examples and real-world use cases.",
+                image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "March 15, 2023",
+                readTime: "12 min read",
+                tags: ["CSS", "Grid", "Layout", "Web Design"],
+                featured: true,
+                author: {
+                    name: "Siam Rana",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                }
+            },
+            {
+                id: 2,
+                title: "10 JavaScript Performance Tips for 2023",
+                category: "tips",
+                badge: "tips",
+                badgeText: "Tips & Tricks",
+                excerpt: "Optimize your JavaScript code with these proven techniques to improve performance and user experience.",
+                image: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "February 28, 2023",
+                readTime: "8 min read",
+                tags: ["JavaScript", "Performance", "Optimization", "Web Dev"],
+                featured: false,
+                author: {
+                    name: "Siam Rana",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                }
+            },
+            {
+                id: 3,
+                title: "Web Design Trends to Watch in 2023",
+                category: "trends",
+                badge: "trends",
+                badgeText: "Trends",
+                excerpt: "Explore the latest web design trends that are shaping user experiences and interface design this year.",
+                image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "February 15, 2023",
+                readTime: "10 min read",
+                tags: ["Design", "Trends", "UI/UX", "2023"],
+                featured: true,
+                author: {
+                    name: "Siam Rana",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                }
+            },
+            {
+                id: 4,
+                title: "Building Scalable React Applications",
+                category: "guide",
+                badge: "guide",
+                badgeText: "Guide",
+                excerpt: "A comprehensive guide to building large-scale React applications with maintainable architecture.",
+                image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "January 30, 2023",
+                readTime: "15 min read",
+                tags: ["React", "Scalability", "Architecture", "Frontend"],
+                featured: false,
+                author: {
+                    name: "Siam Rana",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                }
+            },
+            {
+                id: 5,
+                title: "Case Study: E-commerce Performance Optimization",
+                category: "case-study",
+                badge: "case-study",
+                badgeText: "Case Study",
+                excerpt: "How we improved an e-commerce site's performance by 60% through strategic optimization techniques.",
+                image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "January 20, 2023",
+                readTime: "14 min read",
+                tags: ["Case Study", "E-commerce", "Performance", "Optimization"],
+                featured: true,
+                author: {
+                    name: "Siam Rana",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                }
+            },
+            {
+                id: 6,
+                title: "Accessibility in Modern Web Design",
+                category: "web-dev",
+                badge: "tutorial",
+                badgeText: "Tutorial",
+                excerpt: "Implementing accessibility best practices to create inclusive web experiences for all users.",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "January 10, 2023",
+                readTime: "11 min read",
+                tags: ["Accessibility", "Web Standards", "Inclusive Design", "A11Y"],
+                featured: false,
+                author: {
+                    name: "Siam Rana",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                }
+            },
+            {
+                id: 7,
+                title: "The Psychology of User Interface Design",
+                category: "ui-ux",
+                badge: "guide",
+                badgeText: "Guide",
+                excerpt: "Understanding user psychology to create intuitive and engaging interface designs.",
+                image: "https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "December 28, 2022",
+                readTime: "13 min read",
+                tags: ["Psychology", "UI/UX", "Design", "User Behavior"],
+                featured: false,
+                author: {
+                    name: "Siam Rana",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                }
+            },
+            {
+                id: 8,
+                title: "Mobile-First Design Strategy",
+                category: "web-dev",
+                badge: "tips",
+                badgeText: "Tips",
+                excerpt: "Why mobile-first design is essential and how to implement it effectively in your projects.",
+                image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "December 15, 2022",
+                readTime: "9 min read",
+                tags: ["Mobile", "Responsive", "Design", "Strategy"],
+                featured: true,
+                author: {
+                    name: "Siam Rana",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                }
+            },
+            {
+                id: 9,
+                title: "Building a Component Library from Scratch",
+                category: "tutorial",
+                badge: "tutorial",
+                badgeText: "Tutorial",
+                excerpt: "Step-by-step guide to creating a reusable component library for your web projects.",
+                image: "https://images.unsplash.com/photo-1555066931-b406094d2b52?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "December 5, 2022",
+                readTime: "16 min read",
+                tags: ["Components", "Library", "Reusability", "Design System"],
+                featured: false,
+                author: {
+                    name: "Siam Rana",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                }
+            },
+            {
+                id: 10,
+                title: "API Design Best Practices",
+                category: "web-dev",
+                badge: "guide",
+                badgeText: "Guide",
+                excerpt: "Learn the principles of designing clean, efficient, and developer-friendly APIs.",
+                image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "November 25, 2022",
+                readTime: "12 min read",
+                tags: ["API", "Backend", "Design", "Best Practices"],
+                featured: false,
+                author: {
+                    name: "Siam Rana",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                }
+            },
+            {
+                id: 11,
+                title: "Dark Mode Implementation Strategies",
+                category: "ui-ux",
+                badge: "tutorial",
+                badgeText: "Tutorial",
+                excerpt: "Different approaches to implementing dark mode in web applications with CSS and JavaScript.",
+                image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "November 15, 2022",
+                readTime: "10 min read",
+                tags: ["Dark Mode", "CSS", "JavaScript", "UI"],
+                featured: true,
+                author: {
+                    name: "Siam Rana",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                }
+            },
+            {
+                id: 12,
+                title: "Progressive Web Apps: The Future is Here",
+                category: "trends",
+                badge: "trends",
+                badgeText: "Trends",
+                excerpt: "Exploring how PWAs are changing the landscape of web and mobile application development.",
+                image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "November 5, 2022",
+                readTime: "11 min read",
+                tags: ["PWA", "Mobile", "Web Apps", "Progressive"],
+                featured: false,
+                author: {
+                    name: "Siam Rana",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                }
+            }
+        ];
+
+        // DOM Elements
+        let blogContainer;
+        let loadMoreBtn;
+        let searchInput;
+        let filterButtons;
+        let filterCount;
+        let activeFilter;
+        let newsletterForm;
+        
+        // State
+        let visibleCount = 8;
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize elements
+            blogContainer = document.getElementById('blog-container');
+            loadMoreBtn = document.getElementById('loadMoreBtn');
+            searchInput = document.getElementById('searchInput');
+            filterButtons = document.querySelectorAll('.filter-btn');
+            filterCount = document.getElementById('filterCount');
+            activeFilter = document.getElementById('activeFilter');
+            newsletterForm = document.getElementById('newsletterForm');
+            
+            // Load navbar and footer
+            loadComponents();
+            
+            // Initialize blog posts
+            renderBlogPosts();
+            
+            // Initialize filter buttons
+            initFilterButtons();
+            
+            // Initialize search
+            initSearch();
+            
+            // Initialize load more button
+            initLoadMore();
+            
+            // Initialize newsletter form
+            initNewsletterForm();
+            
+            // Initialize animations
+            initAnimations();
+            
+            // Update filter info
+            updateFilterInfo();
+        });
+        
+        function loadComponents() {
+            // Load navbar
+            fetch('components/navbar.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('navbar-container').innerHTML = data;
+                    // Update active nav link
+                    updateActiveNav();
+                    // Re-initialize theme toggle
+                    if (typeof initThemeToggle === 'function') {
+                        initThemeToggle();
+                    }
+                    // Re-initialize mobile nav
+                    if (typeof initMobileNav === 'function') {
+                        initMobileNav();
+                    }
+                })
+                .catch(error => console.error('Error loading navbar:', error));
+            
+            // Load footer
+            fetch('components/footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error loading footer:', error));
+        }
+        
+        function updateActiveNav() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === 'blog.html') {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+        
+        function initFilterButtons() {
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Update current filter
+                    currentFilter = this.getAttribute('data-filter');
+                    
+                    // Reset visible count
+                    visibleCount = 8;
+                    
+                    // Re-render blog posts
+                    renderBlogPosts();
+                    
+                    // Update load more button visibility
+                    updateLoadMoreButton();
+                    
+                    // Update filter info
+                    updateFilterInfo();
+                });
+            });
+        }
+        
+        function initSearch() {
+            searchInput.addEventListener('input', function() {
+                searchQuery = this.value.toLowerCase();
+                
+                // Reset visible count
+                visibleCount = 8;
+                
+                // Re-render blog posts
+                renderBlogPosts();
+                
+                // Update load more button visibility
+                updateLoadMoreButton();
+                
+                // Update filter info
+                updateFilterInfo();
+            });
+        }
+        
+        function initLoadMore() {
+            loadMoreBtn.addEventListener('click', function() {
+                // Show loading state
+                this.classList.add('loading');
+                
+                // Simulate loading delay
+                setTimeout(() => {
+                    // Increase visible count
+                    visibleCount += 4;
+                    
+                    // Re-render blog posts
+                    renderBlogPosts();
+                    
+                    // Remove loading state
+                    this.classList.remove('loading');
+                    
+                    // Update load more button visibility
+                    updateLoadMoreButton();
+                    
+                    // Update filter info
+                    updateFilterInfo();
+                }, 500);
+            });
+        }
+        
+        function initNewsletterForm() {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const emailInput = this.querySelector('.newsletter-input');
+                const email = emailInput.value.trim();
+                
+                if (!email) {
+                    showNotification('Please enter your email address', 'info');
+                    return;
+                }
+                
+                if (!isValidEmail(email)) {
+                    showNotification('Please enter a valid email address', 'info');
+                    return;
+                }
+                
+                // Simulate subscription
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    showNotification('Successfully subscribed to newsletter!', 'success');
+                    emailInput.value = '';
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 1000);
+            });
+        }
+        
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function initAnimations() {
+            // Add animation delay based on position
+            const cards = document.querySelectorAll('.blog-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        }
+        
+        function getFilteredPosts() {
+            return blogPosts.filter(post => {
+                // Apply category filter
+                if (currentFilter !== 'all' && post.category !== currentFilter) {
+                    return false;
+                }
+                
+                // Apply search filter
+                if (searchQuery) {
+                    const searchFields = [
+                        post.title.toLowerCase(),
+                        post.excerpt.toLowerCase(),
+                        ...post.tags.map(tag => tag.toLowerCase()),
+                        post.category.toLowerCase()
+                    ];
+                    
+                    if (!searchFields.some(field => field.includes(searchQuery))) {
+                        return false;
+                    }
+                }
+                
+                return true;
+            });
+        }
+        
+        function renderBlogPosts() {
+            const filteredPosts = getFilteredPosts();
+            const postsToShow = filteredPosts.slice(0, visibleCount);
+            
+            // Clear container
+            blogContainer.innerHTML = '';
+            
+            if (postsToShow.length === 0) {
+                blogContainer.innerHTML = `
+                    <div class="no-posts-message" style="grid-column: 1/-1; text-align: center; padding: 4rem 2rem;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
+                        <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">No Articles Found</h3>
+                        <p style="color: var(--text-secondary);">Try adjusting your search or filter criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Render blog posts
+            postsToShow.forEach(post => {
+                const blogCard = createBlogCard(post);
+                blogContainer.appendChild(blogCard);
+            });
+            
+            // Initialize animations
+            setTimeout(initAnimations, 100);
+        }
+        
+        function createBlogCard(post) {
+            const card = document.createElement('article');
+            card.className = 'blog-card';
+            
+            // Add featured badge
+            let featuredBadge = '';
+            if (post.featured) {
+                featuredBadge = '<div class="blog-badge badge-featured">Featured</div>';
+            }
+            
+            // Create tags HTML
+            const tagsHTML = post.tags.map(tag => 
+                `<span class="tag">${tag}</span>`
+            ).join('');
+            
+            // Format category
+            const categoryText = post.category.charAt(0).toUpperCase() + post.category.slice(1).replace('-', ' ');
+            
+            card.innerHTML = `
+                <div class="blog-image">
+                    <img src="${post.image}" alt="${post.title}" loading="lazy">
+                    <div class="blog-badge badge-${post.badge}">${post.badgeText}</div>
+                    ${featuredBadge}
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">${categoryText}</span>
+                    <h3 class="blog-title">${post.title}</h3>
+                    <p class="blog-excerpt">${post.excerpt}</p>
+                    
+                    <div class="blog-meta">
+                        <div class="blog-author">
+                            <img src="${post.author.avatar}" alt="${post.author.name}" class="author-avatar">
+                            <span>${post.author.name}</span>
+                        </div>
+                        <div class="blog-date">
+                            <i class="far fa-calendar"></i>
+                            <span>${post.date} • ${post.readTime}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-tags">
+                        ${tagsHTML}
+                    </div>
+                    
+                    <button class="read-btn" data-post="${post.title}">
+                        Read Article →
+                    </button>
+                </div>
+            `;
+            
+            // Add click event to read button
+            const readBtn = card.querySelector('.read-btn');
+            readBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const postTitle = this.getAttribute('data-post');
+                showArticleModal(postTitle, post.id);
+            });
+            
+            // Add card hover interaction
+            card.addEventListener('mouseenter', function() {
+                if (!readBtn.matches(':hover')) {
+                    this.style.transform = 'translateY(-12px) scale(1.02)';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            return card;
+        }
+        
+        function updateLoadMoreButton() {
+            const filteredPosts = getFilteredPosts();
+            
+            if (visibleCount >= filteredPosts.length) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'inline-flex';
+            }
+        }
+        
+        function updateFilterInfo() {
+            const filteredPosts = getFilteredPosts();
+            const showingCount = Math.min(visibleCount, filteredPosts.length);
+            const totalCount = filteredPosts.length;
+            
+            // Update count text
+            filterCount.textContent = `Showing ${showingCount} of ${totalCount} articles`;
+            
+            // Update active filter text
+            let filterText = 'All Articles';
+            if (currentFilter !== 'all') {
+                const activeBtn = document.querySelector('.filter-btn.active');
+                if (activeBtn) {
+                    filterText = activeBtn.textContent.trim();
+                }
+            }
+            activeFilter.textContent = filterText;
+        }
+        
+        function showArticleModal(articleTitle, articleId) {
+            // Create modal elements
+            const modal = document.createElement('div');
+            modal.className = 'article-modal';
+            modal.innerHTML = `
+                <div class="modal-overlay"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Read Article</h3>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="modal-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <h4>${articleTitle}</h4>
+                        <p>This article would open in a separate page. In a real implementation, you would be redirected to the full article.</p>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary read-full">
+                                <i class="fas fa-external-link-alt"></i>
+                                Read Full Article
+                            </button>
+                            <button class="btn btn-outline cancel-read">
+                                <i class="fas fa-times"></i>
+                                Cancel
+                            </button>
+                        </div>
+                        <p class="modal-note">
+                            <small>
+                                <i class="fas fa-info-circle"></i>
+                                Article ID: ${articleId}
+                            </small>
+                        </p>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Add CSS for modal
+            const style = document.createElement('style');
+            style.textContent = `
+                .article-modal {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    z-index: 10000;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 1rem;
+                }
+                
+                .modal-overlay {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: rgba(0, 0, 0, 0.7);
+                    backdrop-filter: blur(5px);
+                }
+                
+                .modal-content {
+                    position: relative;
+                    background-color: var(--card-color);
+                    border-radius: var(--border-radius-lg);
+                    padding: 2rem;
+                    max-width: 500px;
+                    width: 100%;
+                    border: 1px solid var(--border-color);
+                    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                    z-index: 2;
+                    text-align: center;
+                }
+                
+                .modal-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 1.5rem;
+                    padding-bottom: 1rem;
+                    border-bottom: 2px solid var(--border-color);
+                }
+                
+                .modal-close {
+                    background: none;
+                    border: none;
+                    font-size: 2rem;
+                    cursor: pointer;
+                    color: var(--text-muted);
+                    line-height: 1;
+                    padding: 0;
+                    width: 30px;
+                    height: 30px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                
+                .modal-close:hover {
+                    color: var(--text-primary);
+                }
+                
+                .modal-icon {
+                    font-size: 3rem;
+                    color: var(--primary-color);
+                    margin-bottom: 1.5rem;
+                }
+                
+                .modal-body h4 {
+                    font-size: 1.5rem;
+                    margin-bottom: 1rem;
+                }
+                
+                .modal-body p {
+                    margin-bottom: 1.5rem;
+                    color: var(--text-secondary);
+                }
+                
+                .modal-actions {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1rem;
+                    margin-bottom: 1.5rem;
+                }
+                
+                .modal-actions .btn {
+                    width: 100%;
+                }
+                
+                .modal-note {
+                    font-size: 0.875rem;
+                    color: var(--text-muted);
+                    border-top: 1px solid var(--border-color);
+                    padding-top: 1rem;
+                    margin-bottom: 0;
+                }
+                
+                .modal-note i {
+                    color: var(--primary-color);
+                    margin-right: 0.5rem;
+                }
+                
+                @media (max-width: 576px) {
+                    .modal-content {
+                        padding: 1.5rem;
+                    }
+                    
+                    .modal-body h4 {
+                        font-size: 1.25rem;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Add close functionality
+            const closeBtn = modal.querySelector('.modal-close');
+            const overlay = modal.querySelector('.modal-overlay');
+            const cancelBtn = modal.querySelector('.cancel-read');
+            const readBtn = modal.querySelector('.read-full');
+            
+            closeBtn.addEventListener('click', () => modal.remove());
+            overlay.addEventListener('click', () => modal.remove());
+            cancelBtn.addEventListener('click', () => modal.remove());
+            
+            readBtn.addEventListener('click', function() {
+                // In a real implementation, this would redirect to the article page
+                // window.location.href = `article.html?id=${articleId}`;
+                
+                // For demo purposes
+                alert(`In a real implementation, this would open the full article: "${articleTitle}"\n\nArticle ID: ${articleId}`);
+                modal.remove();
+            });
+        }
+        
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+                <button class="notification-close">&times;</button>
+            `;
+            
+            // Add CSS for notification
+            const style = document.createElement('style');
+            style.textContent = `
+                .notification {
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background-color: var(--card-color);
+                    border: 1px solid var(--border-color);
+                    border-left: 4px solid;
+                    border-radius: var(--border-radius);
+                    padding: 1rem 1.5rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 1rem;
+                    box-shadow: 0 10px 25px var(--shadow-color);
+                    z-index: 10000;
+                    max-width: 350px;
+                    animation: slideInRight 0.3s ease;
+                    transform: translateX(0);
+                }
+                
+                .notification-success {
+                    border-left-color: var(--success-color);
+                }
+                
+                .notification-info {
+                    border-left-color: var(--primary-color);
+                }
+                
+                .notification-content {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.75rem;
+                }
+                
+                .notification-content i {
+                    font-size: 1.25rem;
+                }
+                
+                .notification-success .notification-content i {
+                    color: var(--success-color);
+                }
+                
+                .notification-info .notification-content i {
+                    color: var(--primary-color);
+                }
+                
+                .notification-close {
+                    background: none;
+                    border: none;
+                    font-size: 1.5rem;
+                    cursor: pointer;
+                    color: var(--text-muted);
+                    line-height: 1;
+                    padding: 0;
+                    width: 24px;
+                    height: 24px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                
+                .notification-close:hover {
+                    color: var(--text-primary);
+                }
+                
+                @keyframes slideInRight {
+                    from {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+                
+                @keyframes slideOutRight {
+                    from {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                    to {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease forwards';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+            
+            // Close button functionality
+            const closeBtn = notification.querySelector('.notification-close');
+            closeBtn.addEventListener('click', () => {
+                notification.style.animation = 'slideOutRight 0.3s ease forwards';
+                setTimeout(() => notification.remove(), 300);
+            });
+        }
+    </script>
+</body>
+</html>
+[file content end]

@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects | Siam Rana Portfolio</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Explore Siam Rana's portfolio of web development projects, where creativity meets functionality.">
+    <meta name="keywords" content="projects, web development, portfolio, Siam Rana, frontend, UI/UX">
+    <meta name="author" content="Siam Rana">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <!-- Theme preference detection -->
+    <script>
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const storedTheme = localStorage.getItem('theme');
+        
+        if (storedTheme === 'light' || (!storedTheme && !prefersDarkScheme.matches)) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
+    
+    <!-- Projects Page Specific Styles -->
+    <style>
+        /* Projects Hero Section */
+        .projects-hero {
+            padding: 12rem 0 6rem;
+            background: linear-gradient(135deg, rgba(2, 6, 23, 0.9) 0%, rgba(17, 24, 39, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1769&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        [data-theme="light"] .projects-hero {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1769&q=80');
+            color: var(--text-primary);
+        }
+        
+        .projects-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .projects-hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .accent {
+            color: var(--primary-color);
+        }
+        
+        .projects-hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+        }
+        
+        .projects-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        [data-theme="light"] .projects-stats {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            display: block;
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        /* Project Categories - Matching Products Style */
+        .project-categories {
+            padding: 4rem 0;
+            background-color: var(--surface-color);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .category-card {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 40px var(--shadow-color);
+        }
+        
+        .category-card.active {
+            border-color: var(--primary-color);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            background-color: rgba(37, 99, 235, 0.1);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .category-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .category-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .category-count {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        /* Projects Filter - Matching Products Style */
+        .projects-filter {
+            padding: 2rem 0 4rem;
+        }
+        
+        .filter-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--card-color);
+            border: 2px solid var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        .sort-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .sort-select {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--card-color);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+            min-width: 180px;
+        }
+        
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            background-color: var(--card-color);
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        /* Updated Projects Grid - Simple Card Design */
+        .projects-grid-section {
+            padding: 4rem 0;
+        }
+        
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+        
+        .project-card {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+        
+        .project-image {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+        
+        .project-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 1;
+        }
+        
+        .project-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-category {
+            display: inline-block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            background-color: rgba(37, 99, 235, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+        
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+        
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tag {
+            padding: 0.5rem 1rem;
+            background-color: var(--surface-color);
+            color: var(--text-muted);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .preview-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: var(--border-radius-sm);
+            font-weight: 500;
+            transition: var(--transition);
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            width: fit-content;
+        }
+        
+        .preview-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow-color);
+            background-color: var(--primary-color-dark);
+            gap: 0.75rem;
+        }
+        
+        /* Status badges color variations */
+        .badge-completed {
+            background-color: #10b981 !important; /* Green */
+        }
+        
+        .badge-ongoing {
+            background-color: #f59e0b !important; /* Amber */
+        }
+        
+        .badge-upcoming {
+            background-color: #8b5cf6 !important; /* Purple */
+        }
+        
+        .load-more-container {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .load-more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .loading-icon {
+            display: none;
+        }
+        
+        .load-more-btn.loading .loading-icon {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Project Features */
+        .project-features {
+            padding: 4rem 0;
+            background-color: var(--surface-color);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px var(--shadow-color);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .feature-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Projects CTA */
+        .projects-cta {
+            padding: 6rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(56, 189, 248, 0.05) 100%);
+        }
+        
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .projects-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .projects-hero-title {
+                font-size: 3rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .sort-controls {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .projects-hero {
+                padding: 10rem 0 4rem;
+            }
+            
+            .projects-hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .projects-stats {
+                gap: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .project-image {
+                height: 200px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .filter-buttons {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 1rem;
+            }
+            
+            .filter-btn {
+                flex-shrink: 0;
+            }
+            
+            .search-box {
+                margin-top: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-hero-title {
+                font-size: 2rem;
+            }
+            
+            .projects-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .filter-buttons {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 1rem;
+            }
+            
+            .filter-btn {
+                flex-shrink: 0;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-content {
+                padding: 1.5rem;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation will be loaded here -->
+    <div id="navbar-container"></div>
+    
+    <main>
+        <!-- Projects Hero Section -->
+        <section class="projects-hero section">
+            <div class="container">
+                <div class="projects-hero-content">
+                    <h1 class="projects-hero-title">My <span class="accent">Projects</span></h1>
+                    <p class="projects-hero-subtitle">
+                        Explore my portfolio of web development projects, where creativity meets functionality. 
+                        Each project represents a unique challenge and solution.
+                    </p>
+                    <div class="projects-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">25+</span>
+                            <span class="stat-label">Projects Completed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">18</span>
+                            <span class="stat-label">Websites</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">7</span>
+                            <span class="stat-label">Web Apps</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Categories -->
+        <section class="project-categories section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Browse by <span class="accent">Category</span></h2>
+                    <p class="section-subtitle">Filter projects based on technology and project type</p>
+                </div>
+                
+                <div class="categories-grid">
+                    <div class="category-card" data-filter="web">
+                        <div class="category-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3 class="category-title">Web Design</h3>
+                        <p class="category-description">
+                            Beautiful, responsive website designs with modern aesthetics and user-focused interfaces
+                        </p>
+                        <span class="category-count">6 Projects</span>
+                    </div>
+                    
+                    <div class="category-card" data-filter="frontend">
+                        <div class="category-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="category-title">Frontend Development</h3>
+                        <p class="category-description">
+                            Interactive web applications built with modern frameworks and libraries
+                        </p>
+                        <span class="category-count">8 Projects</span>
+                    </div>
+                    
+                    <div class="category-card" data-filter="uiux">
+                        <div class="category-icon">
+                            <i class="fas fa-object-group"></i>
+                        </div>
+                        <h3 class="category-title">UI/UX Design</h3>
+                        <p class="category-description">
+                            User experience design and interface prototypes with research-backed decisions
+                        </p>
+                        <span class="category-count">5 Projects</span>
+                    </div>
+                    
+                    <div class="category-card" data-filter="ecommerce">
+                        <div class="category-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3 class="category-title">E-commerce</h3>
+                        <p class="category-description">
+                            Online stores and shopping platforms with payment integration and inventory management
+                        </p>
+                        <span class="category-count">4 Projects</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Filter -->
+        <section class="projects-filter section">
+            <div class="container">
+                <div class="filter-controls">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All Projects</button>
+                        <button class="filter-btn" data-filter="featured">Featured</button>
+                        <button class="filter-btn" data-filter="web">Web Design</button>
+                        <button class="filter-btn" data-filter="frontend">Frontend</button>
+                        <button class="filter-btn" data-filter="uiux">UI/UX</button>
+                        <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                        <button class="filter-btn" data-filter="ongoing">In Progress</button>
+                    </div>
+                    
+                    <div class="sort-controls">
+                        <select class="sort-select" id="sortSelect">
+                            <option value="featured">Featured First</option>
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="alphabetical">Alphabetical</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search projects by name, tech, or description..." id="searchInput">
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Grid -->
+        <section class="projects-grid-section section">
+            <div class="container">
+                <div class="projects-container" id="projects-container">
+                    <!-- Projects will be loaded here -->
+                </div>
+                
+                <div class="load-more-container">
+                    <button class="btn btn-primary load-more-btn" id="loadMoreBtn">
+                        <i class="fas fa-spinner loading-icon"></i>
+                        Load More Projects
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Features -->
+        <section class="project-features section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">My <span class="accent">Development</span> Process</h2>
+                    <p class="section-subtitle">A systematic approach to building successful web projects</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="feature-title">Planning & Research</h3>
+                        <p class="feature-description">
+                            Thorough research and planning to understand project requirements, target audience, and technical constraints.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-pencil-ruler"></i>
+                        </div>
+                        <h3 class="feature-title">Design & Prototyping</h3>
+                        <p class="feature-description">
+                            Creating wireframes, mockups, and prototypes to visualize the final product before development begins.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="feature-title">Development</h3>
+                        <p class="feature-description">
+                            Writing clean, efficient code using modern web technologies and following best practices.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <h3 class="feature-title">Testing & QA</h3>
+                        <p class="feature-description">
+                            Rigorous testing across devices and browsers to ensure optimal performance and user experience.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="feature-title">Deployment</h3>
+                        <p class="feature-description">
+                            Smooth deployment with proper configuration, optimization, and post-launch monitoring.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3 class="feature-title">Maintenance</h3>
+                        <p class="feature-description">
+                            Ongoing support, updates, and improvements to keep the project current and performing well.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="projects-cta section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2 class="cta-title">Have a Project in Mind?</h2>
+                    <p class="cta-subtitle">
+                        Let's discuss how we can bring your ideas to life with a custom web solution.
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="contact.html" class="btn btn-primary">
+                            <i class="fas fa-envelope"></i>
+                            Contact Me
+                        </a>
+                        <a href="index.html" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer-container"></div>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+    
+    <!-- Projects Page Specific JavaScript -->
+    <script>
+        // Updated projects data
+        const projects = [
+            {
+                id: 1,
+                title: "Affiliate Product Site",
+                category: ["ecommerce", "frontend", "responsive"],
+                status: "completed",
+                primaryCategory: "ecommerce",
+                featured: true,
+                description: "High CTR product listing design with optimized affiliate marketing features for maximum conversion rates.",
+                image: "https://picsum.photos/600/400?random=1",
+                date: "March 2023",
+                technologies: ["Affiliate", "SEO", "WordPress", "Woocommerce"],
+                liveUrl: "#",
+                githubUrl: "#"
+            },
+            {
+                id: 2,
+                title: "Business Analytics Dashboard",
+                category: ["frontend", "uiux", "responsive"],
+                status: "ongoing",
+                primaryCategory: "frontend",
+                featured: true,
+                description: "Interactive dashboard with real-time data visualization and comprehensive reporting tools for business intelligence.",
+                image: "https://picsum.photos/600/400?random=2",
+                date: "February 2023",
+                technologies: ["Vue.js", "D3.js", "Analytics", "UI/UX"],
+                liveUrl: "#",
+                githubUrl: "#"
+            },
+            {
+                id: 3,
+                title: "Travel Booking Platform",
+                category: ["web", "frontend", "responsive"],
+                status: "completed",
+                primaryCategory: "web",
+                featured: true,
+                description: "Comprehensive travel booking system with hotel, flight, and activity reservations with secure payment gateway.",
+                image: "https://picsum.photos/600/400?random=3",
+                date: "January 2023",
+                technologies: ["React", "Booking", "Travel", "Mobile"],
+                liveUrl: "#",
+                githubUrl: "#"
+            },
+            {
+                id: 4,
+                title: "Food Delivery Mobile App",
+                category: ["uiux", "responsive"],
+                status: "completed",
+                primaryCategory: "uiux",
+                featured: false,
+                description: "Cross-platform mobile application for food ordering with real-time delivery tracking and restaurant management.",
+                image: "https://picsum.photos/600/400?random=4",
+                date: "December 2022",
+                technologies: ["React Native", "Food", "Delivery", "Mobile"],
+                liveUrl: "#",
+                githubUrl: "#"
+            },
+            {
+                id: 5,
+                title: "Learning Management System",
+                category: ["web", "frontend", "responsive"],
+                status: "ongoing",
+                primaryCategory: "web",
+                featured: true,
+                description: "Online education platform with course creation, video streaming, interactive quizzes, and progress tracking.",
+                image: "https://picsum.photos/600/400?random=5",
+                date: "November 2022",
+                technologies: ["Angular", "Education", "LMS", "Video"],
+                liveUrl: "#",
+                githubUrl: "#"
+            },
+            {
+                id: 6,
+                title: "Social Media Dashboard",
+                category: ["uiux", "responsive"],
+                status: "completed",
+                primaryCategory: "uiux",
+                featured: false,
+                description: "Comprehensive dashboard for managing multiple social media accounts with advanced analytics and scheduling.",
+                image: "https://picsum.photos/600/400?random=6",
+                date: "October 2022",
+                technologies: ["Vue.js", "Social", "Dashboard", "Analytics"],
+                liveUrl: "#",
+                githubUrl: "#"
+            },
+            {
+                id: 7,
+                title: "Real Estate Listing Platform",
+                category: ["web", "ecommerce", "responsive"],
+                status: "completed",
+                primaryCategory: "ecommerce",
+                featured: true,
+                description: "Modern property listing website with advanced search, virtual tours, and mortgage calculator.",
+                image: "https://picsum.photos/600/400?random=7",
+                date: "September 2022",
+                technologies: ["React", "Real Estate", "Property", "Search"],
+                liveUrl: "#",
+                githubUrl: "#"
+            },
+            {
+                id: 8,
+                title: "Healthcare Appointment System",
+                category: ["web", "responsive"],
+                status: "upcoming",
+                primaryCategory: "web",
+                featured: false,
+                description: "Online appointment booking system for healthcare providers with telemedicine and patient portal features.",
+                image: "https://picsum.photos/600/400?random=8",
+                date: "August 2022",
+                technologies: ["React", "Healthcare", "Booking", "Medical"],
+                liveUrl: "#",
+                githubUrl: "#"
+            },
+            {
+                id: 9,
+                title: "E-learning Platform",
+                category: ["web", "frontend", "responsive"],
+                status: "completed",
+                primaryCategory: "web",
+                featured: false,
+                description: "Interactive e-learning platform with video courses, quizzes, and certification system.",
+                image: "https://picsum.photos/600/400?random=9",
+                date: "July 2022",
+                technologies: ["React", "Education", "Video", "LMS"],
+                liveUrl: "#",
+                githubUrl: "#"
+            },
+            {
+                id: 10,
+                title: "Fitness Tracking App",
+                category: ["uiux", "responsive"],
+                status: "completed",
+                primaryCategory: "uiux",
+                featured: true,
+                description: "Mobile fitness application with workout tracking, nutrition logging, and progress analytics.",
+                image: "https://picsum.photos/600/400?random=10",
+                date: "June 2022",
+                technologies: ["React Native", "Fitness", "Health", "Mobile"],
+                liveUrl: "#",
+                githubUrl: "#"
+            }
+        ];
+
+        // DOM Elements
+        let projectsContainer;
+        let loadMoreBtn;
+        let searchInput;
+        let filterButtons;
+        let sortSelect;
+        let categoryCards;
+        
+        // State
+        let visibleCount = 6;
+        let currentFilter = 'all';
+        let currentSort = 'featured';
+        let searchQuery = '';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize elements
+            projectsContainer = document.getElementById('projects-container');
+            loadMoreBtn = document.getElementById('loadMoreBtn');
+            searchInput = document.getElementById('searchInput');
+            filterButtons = document.querySelectorAll('.filter-btn');
+            sortSelect = document.getElementById('sortSelect');
+            categoryCards = document.querySelectorAll('.category-card');
+            
+            // Load navbar and footer
+            loadComponents();
+            
+            // Initialize projects
+            renderProjects();
+            
+            // Initialize filter buttons
+            initFilterButtons();
+            
+            // Initialize category cards
+            initCategoryCards();
+            
+            // Initialize sort select
+            initSortSelect();
+            
+            // Initialize search
+            initSearch();
+            
+            // Initialize load more button
+            initLoadMore();
+            
+            // Initialize animations
+            initAnimations();
+            
+            // Initialize card interactions
+            initCardInteractions();
+        });
+        
+        function loadComponents() {
+            // Load navbar
+            fetch('components/navbar.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('navbar-container').innerHTML = data;
+                    // Update active nav link
+                    updateActiveNav();
+                    // Re-initialize theme toggle
+                    if (typeof initThemeToggle === 'function') {
+                        initThemeToggle();
+                    }
+                    // Re-initialize mobile nav
+                    if (typeof initMobileNav === 'function') {
+                        initMobileNav();
+                    }
+                })
+                .catch(error => console.error('Error loading navbar:', error));
+            
+            // Load footer
+            fetch('components/footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error loading footer:', error));
+        }
+        
+        function updateActiveNav() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === 'projects.html') {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+        
+        function initFilterButtons() {
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Remove active class from all category cards
+                    categoryCards.forEach(card => card.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Update current filter
+                    currentFilter = this.getAttribute('data-filter');
+                    
+                    // Reset visible count
+                    visibleCount = 6;
+                    
+                    // Re-render projects
+                    renderProjects();
+                    
+                    // Update load more button visibility
+                    updateLoadMoreButton();
+                });
+            });
+        }
+        
+        function initCategoryCards() {
+            categoryCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Update active category card
+                    categoryCards.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update filter buttons
+                    filterButtons.forEach(btn => {
+                        if (btn.getAttribute('data-filter') === filter) {
+                            btn.classList.add('active');
+                        } else if (filter === 'all') {
+                            if (btn.getAttribute('data-filter') === 'all') {
+                                btn.classList.add('active');
+                            } else {
+                                btn.classList.remove('active');
+                            }
+                        } else {
+                            if (btn.getAttribute('data-filter') === 'all') {
+                                btn.classList.remove('active');
+                            }
+                        }
+                    });
+                    
+                    // Update current filter
+                    currentFilter = filter;
+                    
+                    // Reset visible count
+                    visibleCount = 6;
+                    
+                    // Re-render projects
+                    renderProjects();
+                    
+                    // Update load more button visibility
+                    updateLoadMoreButton();
+                    
+                    // Scroll to projects grid
+                    document.getElementById('projects-container').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            });
+        }
+        
+        function initSortSelect() {
+            sortSelect.addEventListener('change', function() {
+                currentSort = this.value;
+                
+                // Reset visible count
+                visibleCount = 6;
+                
+                // Re-render projects
+                renderProjects();
+                
+                // Update load more button visibility
+                updateLoadMoreButton();
+            });
+        }
+        
+        function initSearch() {
+            searchInput.addEventListener('input', function() {
+                searchQuery = this.value.toLowerCase();
+                
+                // Reset visible count
+                visibleCount = 6;
+                
+                // Re-render projects
+                renderProjects();
+                
+                // Update load more button visibility
+                updateLoadMoreButton();
+            });
+        }
+        
+        function initLoadMore() {
+            loadMoreBtn.addEventListener('click', function() {
+                // Show loading state
+                this.classList.add('loading');
+                
+                // Simulate loading delay
+                setTimeout(() => {
+                    // Increase visible count
+                    visibleCount += 3;
+                    
+                    // Re-render projects
+                    renderProjects();
+                    
+                    // Remove loading state
+                    this.classList.remove('loading');
+                    
+                    // Update load more button visibility
+                    updateLoadMoreButton();
+                }, 500);
+            });
+        }
+        
+        function initAnimations() {
+            // Add animation delay based on position
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        }
+        
+        function initCardInteractions() {
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            projectCards.forEach(card => {
+                const previewBtn = card.querySelector('.preview-btn');
+                
+                // Preview button hover effect
+                if (previewBtn) {
+                    previewBtn.addEventListener('mouseenter', function() {
+                        card.style.transform = 'translateY(-12px) scale(1.02)';
+                    });
+                    
+                    previewBtn.addEventListener('mouseleave', function() {
+                        card.style.transform = 'translateY(-10px)';
+                    });
+                }
+            });
+        }
+        
+        function getFilteredProjects() {
+            let filtered = projects.filter(project => {
+                // Apply category filter
+                if (currentFilter !== 'all' && currentFilter !== 'featured' && 
+                    currentFilter !== 'completed' && currentFilter !== 'ongoing') {
+                    if (!project.category.includes(currentFilter)) {
+                        return false;
+                    }
+                }
+                
+                // Apply featured filter
+                if (currentFilter === 'featured' && !project.featured) {
+                    return false;
+                }
+                
+                // Apply status filter
+                if (currentFilter === 'completed' && project.status !== 'completed') {
+                    return false;
+                }
+                
+                if (currentFilter === 'ongoing' && project.status !== 'ongoing') {
+                    return false;
+                }
+                
+                // Apply search filter
+                if (searchQuery && !project.title.toLowerCase().includes(searchQuery) && 
+                    !project.description.toLowerCase().includes(searchQuery) &&
+                    !project.technologies.some(tech => tech.toLowerCase().includes(searchQuery))) {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            // Apply sorting
+            filtered = sortProjects(filtered);
+            
+            return filtered;
+        }
+        
+        function sortProjects(projectsList) {
+            switch(currentSort) {
+                case 'newest':
+                    return projectsList.sort((a, b) => new Date(b.date) - new Date(a.date));
+                case 'oldest':
+                    return projectsList.sort((a, b) => new Date(a.date) - new Date(b.date));
+                case 'alphabetical':
+                    return projectsList.sort((a, b) => a.title.localeCompare(b.title));
+                case 'featured':
+                default:
+                    return projectsList.sort((a, b) => {
+                        if (a.featured && !b.featured) return -1;
+                        if (!a.featured && b.featured) return 1;
+                        return new Date(b.date) - new Date(a.date);
+                    });
+            }
+        }
+        
+        function renderProjects() {
+            const filteredProjects = getFilteredProjects();
+            const projectsToShow = filteredProjects.slice(0, visibleCount);
+            
+            // Clear container
+            projectsContainer.innerHTML = '';
+            
+            if (projectsToShow.length === 0) {
+                projectsContainer.innerHTML = `
+                    <div class="no-projects-message" style="grid-column: 1/-1; text-align: center; padding: 4rem 2rem;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
+                        <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">No Projects Found</h3>
+                        <p style="color: var(--text-secondary);">Try adjusting your search or filter criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Render projects
+            projectsToShow.forEach(project => {
+                const projectCard = createProjectCard(project);
+                projectsContainer.appendChild(projectCard);
+            });
+            
+            // Re-initialize card interactions for newly loaded cards
+            setTimeout(initCardInteractions, 100);
+            
+            // Initialize animations
+            setTimeout(initAnimations, 100);
+        }
+        
+        function createProjectCard(project) {
+            const card = document.createElement('article');
+            card.className = 'project-card';
+            
+            // Get status text and badge class
+            let statusText, statusClass;
+            switch(project.status) {
+                case 'completed':
+                    statusText = 'Completed';
+                    statusClass = 'badge-completed';
+                    break;
+                case 'ongoing':
+                    statusText = 'In Progress';
+                    statusClass = 'badge-ongoing';
+                    break;
+                case 'upcoming':
+                    statusText = 'Upcoming';
+                    statusClass = 'badge-upcoming';
+                    break;
+                default:
+                    statusText = 'Project';
+                    statusClass = 'badge-completed';
+            }
+            
+            // Create tags HTML
+            const tagsHTML = project.technologies.map(tech => 
+                `<span class="tag">${tech}</span>`
+            ).join('');
+            
+            // Add featured badge if applicable
+            const featuredBadge = project.featured ? 
+                `<div class="project-badge" style="left: 1rem; right: auto; background-color: #f59e0b;">FEATURED</div>` : '';
+            
+            card.innerHTML = `
+                <div class="project-image">
+                    <img src="${project.image}" alt="${project.title}" loading="lazy">
+                    ${featuredBadge}
+                    <div class="project-badge ${statusClass}">${statusText}</div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">${project.primaryCategory.replace('-', ' ').toUpperCase()}</span>
+                    <h3 class="project-title">${project.title}</h3>
+                    <p class="project-description">${project.description}</p>
+                    <div class="project-tags">
+                        ${tagsHTML}
+                    </div>
+                    <a href="${project.liveUrl}" target="_blank" class="preview-btn">
+                        Preview →
+                    </a>
+                </div>
+            `;
+            
+            // Add click event to navigate to project details
+            card.addEventListener('click', function(e) {
+                // Only navigate if click wasn't on the preview button
+                if (!e.target.closest('.preview-btn')) {
+                    // In a real application, you would navigate to the project details page
+                    console.log('Navigate to project:', project.id);
+                    // window.location.href = `project-details.html?id=${project.id}`;
+                }
+            });
+            
+            return card;
+        }
+        
+        function updateLoadMoreButton() {
+            const filteredProjects = getFilteredProjects();
+            
+            if (visibleCount >= filteredProjects.length) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'inline-flex';
+            }
+        }
+    </script>
+</body>
+</html>
